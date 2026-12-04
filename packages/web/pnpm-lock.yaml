@@ -317,6 +317,111 @@ importers:
         specifier: ^4.1.4
         version: 4.1.12(jsdom@29.1.1)(vite@8.4.1(esbuild@0.28.2))
 
+  packages/site-homes:
+    devDependencies:
+      '@adh-features/billing':
+        specifier: workspace:*
+        version: link:../billing
+      '@adh-features/products':
+        specifier: workspace:*
+        version: link:../products
+      '@adh-features/shipr':
+        specifier: workspace:*
+        version: link:../shipr
+      '@adh-integrations/pane':
+        specifier: link:../../../../external/adhintegrations/packages/web/packages/pane
+        version: link:../../../../external/adhintegrations/packages/web/packages/pane
+      '@adh-sdk/adh':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/adh
+        version: link:../../../../external/adhsdk/packages/web/packages/adh
+      '@adh-sdk/adh-ecosystem-panes':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/adh-ecosystem-panes
+        version: link:../../../../external/adhsdk/packages/web/packages/features/adh-ecosystem-panes
+      '@adh-sdk/adh-registries':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/adh-registries
+        version: link:../../../../external/adhsdk/packages/web/packages/features/adh-registries
+      '@adh-sdk/adh-registry':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/adh-registry
+        version: link:../../../../external/adhsdk/packages/web/packages/adh-registry
+      '@adh-sdk/auth':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/auth
+        version: link:../../../../external/adhsdk/packages/web/packages/auth
+      '@adh-sdk/authentication':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/authentication
+        version: link:../../../../external/adhsdk/packages/web/packages/features/authentication
+      '@adh-sdk/dashboards':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/dashboards
+        version: link:../../../../external/adhsdk/packages/web/packages/features/dashboards
+      '@adh-sdk/data':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/data
+        version: link:../../../../external/adhsdk/packages/web/packages/data
+      '@adh-sdk/ecosystems':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/ecosystems
+        version: link:../../../../external/adhsdk/packages/web/packages/features/ecosystems
+      '@adh-sdk/games':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/games
+        version: link:../../../../external/adhsdk/packages/web/packages/features/games
+      '@adh-sdk/gamification':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/gamification
+        version: link:../../../../external/adhsdk/packages/web/packages/features/gamification
+      '@adh-sdk/knowledgebases':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/knowledgebases
+        version: link:../../../../external/adhsdk/packages/web/packages/features/knowledgebases
+      '@adh-sdk/notebook':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/notebook
+        version: link:../../../../external/adhsdk/packages/web/packages/features/notebook
+      '@adh-sdk/organizations':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/organizations
+        version: link:../../../../external/adhsdk/packages/web/packages/features/organizations
+      '@adh-sdk/personas':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/personas
+        version: link:../../../../external/adhsdk/packages/web/packages/features/personas
+      '@adh-sdk/projects':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/projects
+        version: link:../../../../external/adhsdk/packages/web/packages/features/projects
+      '@adh-sdk/research':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/research
+        version: link:../../../../external/adhsdk/packages/web/packages/features/research
+      '@adh-sdk/resource':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/resource
+        version: link:../../../../external/adhsdk/packages/web/packages/resource
+      '@adh-sdk/teams':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/features/teams
+        version: link:../../../../external/adhsdk/packages/web/packages/features/teams
+      '@testing-library/react':
+        specifier: ^16.3.2
+        version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.2.3(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@types/react':
+        specifier: 19.2.18
+        version: 19.2.18
+      '@types/react-dom':
+        specifier: 19.2.3
+        version: 19.2.3(@types/react@19.2.18)
+      esbuild-plugin-preserve-directives:
+        specifier: ^0.0.11
+        version: 0.0.11(esbuild@0.28.2)
+      jsdom:
+        specifier: ^29.0.2
+        version: 29.1.1
+      next:
+        specifier: ^15.5.29
+        version: 15.5.29(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react:
+        specifier: ^19.2.7
+        version: 19.3.1
+      react-dom:
+        specifier: ^19.2.7
+        version: 19.3.1(react@19.3.1)
+      tsup:
+        specifier: ^8.3.5
+        version: 8.5.1(postcss@8.5.34)(typescript@5.9.3)
+      typescript:
+        specifier: ^5.7.2
+        version: 5.9.3
+      vitest:
+        specifier: ^4.1.4
+        version: 4.1.12(jsdom@29.1.1)(vite@8.4.1(esbuild@0.28.2))
+
 packages:
 
   '@adobe/css-tools@4.5.0':
