@@ -12,7 +12,7 @@
   "sideEffects": [
     "**/*.css"
   ],
-  "comment:exports": "One entry PER SITE, and deliberately no barrel of models: a barrel would import all 48 and defeat the per-route code splitting this package exists to keep. The `.` entry is data only (FLEET_HOME_SITE_IDS) and imports no model. `development` -> src so `next dev` gets HMR; prod resolves dist.",
+  "comment:exports": "One entry PER SITE, and deliberately no barrel of models: a barrel would import all 49 and defeat the per-route code splitting this package exists to keep. The `.` entry is data only (FLEET_HOME_SITE_IDS) and imports no model. `development` -> src so `next dev` gets HMR; prod resolves dist.",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

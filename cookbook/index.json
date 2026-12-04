@@ -56,7 +56,7 @@
       "implementations": [
         {
           "conformance": {
-            "hash": "sha256:6e7deaf9d5e49b1271c4ea9054a7706dfac4193b9ca479245131d7958096341f",
+            "hash": "sha256:e4a1dc7daee2b983465d3c270fa97dee13b7d8e7cf381b50672fc559ce034613",
             "state": "confirmed",
             "version": "1.0.0"
           },
