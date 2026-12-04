@@ -35,6 +35,22 @@
       "kind": "ingredient",
       "path": "features/shipr",
       "rdid": "adhfeatures.ingredient.features.shipr"
+    },
+    "7662b73b-7d6e-4ba3-867d-bf3c168828cd": {
+      "implementations": [
+        {
+          "conformance": {
+            "hash": "sha256:c68813fb7fae84660603ca393de1c944bfba35c6ff1e91392104cf20cc6e8802",
+            "state": "confirmed",
+            "version": "1.0.0"
+          },
+          "location": "packages/web/packages/products/src/",
+          "platform": "web"
+        }
+      ],
+      "kind": "ingredient",
+      "path": "features/products",
+      "rdid": "adhfeatures.ingredient.features.products"
     }
   },
   "foreign": {},

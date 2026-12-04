@@ -23,6 +23,12 @@
       "platform": "web",
       "kind": "ui",
       "group": "features/billing"
+    },
+    {
+      "path": "packages/web/packages/products/src",
+      "platform": "web",
+      "kind": "ui",
+      "group": "features/products"
     }
   ],
   "ignore": []

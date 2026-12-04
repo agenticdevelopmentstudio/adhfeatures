@@ -1,0 +1,11 @@
+
+- **Null and empty**: An undefined product site keeps every topic and leaves Users whole; an undefined `ecosystemId` still returns an element for every claimed topic (and the Sites topic reads "Loading…"); a missing leaf leaves Gaming selection null; an absent sub-leaf lookup hands the Gaming list members undefined and reads the old `apps` member as null; a missing base path or ecosystem id gives the Authentication pane no link; a missing realm config reads as mode `none`. MUST.
+- **Boundary**: Thirty topics, two dividers, ten host-rendered ids, six placeholder ids, four console-moved ids and two kept Users members, each the exact list stated above; an unknown topic id answers null, not a placeholder. MUST.
+- **Concurrent access**: The module-level topic data is read-only and shared across mounts; the pane renderer is memoized per host, so two mounts with different slugs each hold their own; the realm config cache entry is shared by `GamingGroup`, `GamingSettingsPane` and the realm pane on purpose, so a mode change re-read by the switch reaches all three. MUST.
+- **Error states**: A failed realm config read shows as error text in the settings pane and does not break the Gaming row (it collapses to Settings); a 403 is a sentence, not an incident; a failed product site read keeps every pane; a failed warm leaves no failed entry. MUST.
+- **Offline**: The package has no offline mode. A lost network shows as the thrown error of the failing read, rendered by the composed pane; the warmer swallows its own failure. SHOULD.
+- **Retired addresses**: Old links (`signin-apps`, `admin-site`, `apps/<appId>`, `<appId>/settings`, the Settings, Client Auth and Users Settings ids, and the Gamification members under Gaming) land on their new row or member; applications redirects replace history so Back still leaves. MUST.
+- **Console live**: The people rows leave but Email Signup and Authentication stay under Users, and the Product site row stays in every case. MUST.
+- **Host seam gaps**: A topic that is neither claimed by the package nor in the host list would render the raw topic id on a host; the package's own test fails on that. MUST.
+- **Non-manager on Sites**: A plain member deep-linking to Sites sees the not-manager notice and never the manager's controls, and is never declined to the workspace's Sites. MUST.
+
