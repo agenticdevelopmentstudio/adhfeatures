@@ -96,7 +96,6 @@
         ".claude/",
         ".gitignore",
         ".gitmodules",
-        ".npmrc",
         ".abstractr.json",
         ".versionr.json",
         ".cookr.json",
