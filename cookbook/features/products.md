@@ -1,7 +1,7 @@
 ---
 title: "Products"
 type: ingredient
-version: 1.0.0
+version: 1.0.1
 status: review
 language: en
 created: 2026-12-03
@@ -396,7 +396,7 @@ The package has no logger. Failures are shown as text, and unexpected realm conf
 **Approved**: pending
 
 **Decision**: The package is classed as vocabulary, while the ecosystem machinery stays in `@adh-sdk/ecosystems`.
-**Rationale**: A Product is a hub concept, not ecosystem machinery; keeping the machinery apart lets a host that is not adh mount it. The package's `comment:tier` says that because it composes `@adh-sdk/adh-ecosystem-panes` and `@adh-sdk/adh`'s help store, both vocabulary, it must sit on the vocabulary side of the boundary guard's line (`tools/check_boundaries.py`).
+**Rationale**: A Product is a hub concept, not ecosystem machinery; keeping the machinery apart lets a host that is not adh mount it. The package's `comment:tier` says that because it composes `@adh-sdk/adh-ecosystem-panes` and `@adh-sdk/adh`'s help store, both vocabulary, it sits on the vocabulary side of adhsdk's boundary line, in its own tier in `.abstractr.json`.
 **Approved**: pending
 
 **Decision**: The pane switch returns null for the topics it does not own and answers placeholders itself.
@@ -457,3 +457,4 @@ The rail data, the pane switch, the feature component, the warmer, the Applicati
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 1.0.1 | 2026-12-03 | Mike Fullerton | Prose matches the source comments: the tier and boundary note, and 49 sites |

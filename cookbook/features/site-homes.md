@@ -1,7 +1,7 @@
 ---
 title: "Site Homes"
 type: ingredient
-version: 1.0.0
+version: 1.0.1
 status: review
 language: en
 created: 2026-12-03
@@ -288,7 +288,7 @@ The source is hard-coded English, has no analytics or logger of its own, and hol
 - **Concurrent access**: Module-level values (`RESERVED_SLUGS`, the persona-memory tables, the research `workspaceHref`) are computed once and read-only; each model is a plain object shared by every mount and holds no state. MUST.
 - **Error states**: A path the grammar refuses is the not-found response (`noSubPath`, `billing`, `storage`); a Products panel id outside the seam renders the raw id so that the gap names itself; load failures belong to the features a model mounts. MUST.
 - **Offline**: The package does no network work of its own. Nothing in a model reacts to connectivity; the composed features own their reads. SHOULD.
-- **Stale counts in prose**: The comments in `src/index.ts` and `package.json` and one in `tsup.config.ts` still say 48 where the lists hold 49; the tests assert 49. MUST.
+- **Counts in prose**: The comments in `src/index.ts` and `package.json` say 49, as the lists and the tests do; `tsup.config.ts`'s "the other 48" counts every site but the one being mounted. MUST.
 - **dynamic-import-failure**: NEEDS REVIEW: Not implemented in source. The lazy panes (the knowledge-bases pane in `personabuilder` and `personas`, and the dashboards, all-data and billing panes in `feature-panels`) give `next/dynamic` a loading component only and no error fallback, so what a viewer sees when the chunk fails to load is not defined here; a decision from the owner of the shell's error boundary, or a test that fails a chunk, would settle it.
 - **Helper placement**: A helper left in `src/sites` that is not on the helper list in the test would be read as a site and fail the sources check. MUST.
 
@@ -471,8 +471,8 @@ The package has no logger and files no incident; failures belong to the mounted 
 **Rationale**: A linked package gets its own physical copy of the query library, so a host-built client is invisible to the toolkit's hooks; the surfaces that hold data in plain component state (`notebook`, as the source notes) mount none.
 **Approved**: pending
 
-**Decision**: Counts written as 48 in prose comments are stale and are left as written in source.
-**Rationale**: The comments in `src/index.ts`, `package.json` and `tsup.config.ts` mention 48 sites while the lists and the test hold 49; the requirements here follow the lists and the test, and the stale comments are recorded so that no implementation copies the wrong number.
+**Decision**: Counts in prose comments match the lists: 49 sites.
+**Rationale**: A comment that disagrees with the lists misleads a reader into thinking a site is missing; `src/index.ts` and `package.json` say 49, and `tsup.config.ts`'s "the other 48" is every site but the one being mounted.
 **Approved**: pending
 
 ## Compliance
@@ -489,3 +489,4 @@ Each site is its own module with its grammar imported from the owning feature, t
 
 | Version | Date | Author | Summary |
 |---------|------|--------|---------|
+| 1.0.1 | 2026-12-03 | Mike Fullerton | Prose matches the source comments: the tier and boundary note, and 49 sites |

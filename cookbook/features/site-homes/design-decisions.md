@@ -63,7 +63,7 @@
 **Rationale**: A linked package gets its own physical copy of the query library, so a host-built client is invisible to the toolkit's hooks; the surfaces that hold data in plain component state (`notebook`, as the source notes) mount none.
 **Approved**: pending
 
-**Decision**: Counts written as 48 in prose comments are stale and are left as written in source.
-**Rationale**: The comments in `src/index.ts`, `package.json` and `tsup.config.ts` mention 48 sites while the lists and the test hold 49; the requirements here follow the lists and the test, and the stale comments are recorded so that no implementation copies the wrong number.
+**Decision**: Counts in prose comments match the lists: 49 sites.
+**Rationale**: A comment that disagrees with the lists misleads a reader into thinking a site is missing; `src/index.ts` and `package.json` say 49, and `tsup.config.ts`'s "the other 48" is every site but the one being mounted.
 **Approved**: pending
 

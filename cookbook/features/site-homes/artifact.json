@@ -3,7 +3,7 @@
   "meta": {
     "title": "Site Homes",
     "type": "ingredient",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "status": "review",
     "language": "en",
     "created": "2026-12-03",
@@ -92,7 +92,7 @@
     "approved-date": "",
     "id": "a7305edb-da84-4c28-8ef7-2cdf98baea89"
   },
-  "synced": "debd99e90c6e7717",
+  "synced": "b6ae5971ea7e044e",
   "parts": [
     {"part": "intro"},
     {"part": "overview", "heading": "Overview"},

@@ -8,7 +8,7 @@
 **Approved**: pending
 
 **Decision**: The package is classed as vocabulary, while the ecosystem machinery stays in `@adh-sdk/ecosystems`.
-**Rationale**: A Product is a hub concept, not ecosystem machinery; keeping the machinery apart lets a host that is not adh mount it. The package's `comment:tier` says that because it composes `@adh-sdk/adh-ecosystem-panes` and `@adh-sdk/adh`'s help store, both vocabulary, it must sit on the vocabulary side of the boundary guard's line (`tools/check_boundaries.py`).
+**Rationale**: A Product is a hub concept, not ecosystem machinery; keeping the machinery apart lets a host that is not adh mount it. The package's `comment:tier` says that because it composes `@adh-sdk/adh-ecosystem-panes` and `@adh-sdk/adh`'s help store, both vocabulary, it sits on the vocabulary side of adhsdk's boundary line, in its own tier in `.abstractr.json`.
 **Approved**: pending
 
 **Decision**: The pane switch returns null for the topics it does not own and answers placeholders itself.
