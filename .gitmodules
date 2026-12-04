@@ -1,0 +1,7 @@
+[submodule "external/adhsdk"]
+	path = external/adhsdk
+	url = https://github.com/agenticdevelopmentstudio/adhsdk.git
+[submodule "external/adhintegrations"]
+	path = external/adhintegrations
+	url = https://github.com/agenticdevelopmentstudio/adhintegrations.git
+	ignore = dirty

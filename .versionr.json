@@ -1,0 +1,12 @@
+{
+  "products": [
+    {
+      "name": "adhfeatures",
+      "path": ".",
+      "version": {
+        "format": "version_file",
+        "file": "VERSION"
+      }
+    }
+  ]
+}

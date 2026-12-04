@@ -1,0 +1,134 @@
+{
+  "version": 1,
+  "tiers": [
+    {
+      "name": "web-toolchain",
+      "paths": [
+        "packages/web/packages/tsup.preset",
+        "packages/web/packages/vitest.preset",
+        "packages/web/tsconfig.base",
+        "packages/web/vitest.setup"
+      ],
+      "depends_on": [],
+      "shared": false,
+      "holds": "The build and test toolchain every package's own `tsup.config.ts` and `vitest.config.ts` extends: the two presets in packages/web/packages/ (featureTsup, featureVitest, assertFeaturePackageDir), tsconfig.base and the shared vitest setup. This is the one thing packages legitimately reach up to, so it is its own foundation tier rather than part of the `web-workspace` catch-all. Paths are spelled without extensions because a relative import resolves that way. Not shared: config to extend, not components to build on."
+    },
+    {
+      "name": "web-features-billing",
+      "paths": [
+        "packages/web/packages/billing/"
+      ],
+      "depends_on": [
+        "web-toolchain"
+      ],
+      "shared": true,
+      "holds": "@adh-features/billing: the billing panes, price select, offer detail and the ./parse, ./context and ./claim helpers. Copied from adhsdk's adh-billing."
+    },
+    {
+      "name": "web-features-products",
+      "paths": [
+        "packages/web/packages/products/"
+      ],
+      "depends_on": [
+        "web-toolchain"
+      ],
+      "shared": true,
+      "holds": "@adh-features/products: the products feature, its topics and gaming settings pane. Copied from adhsdk's adh-products."
+    },
+    {
+      "name": "web-features-shipr",
+      "paths": [
+        "packages/web/packages/shipr/"
+      ],
+      "depends_on": [
+        "web-toolchain"
+      ],
+      "shared": true,
+      "holds": "@adh-features/shipr: the shipr console, configure and connections dialogs, types and client. Copied from adhsdk's shipr."
+    },
+    {
+      "name": "web-features-site-homes",
+      "paths": [
+        "packages/web/packages/site-homes/"
+      ],
+      "depends_on": [
+        "web-features-billing",
+        "web-features-products",
+        "web-features-shipr",
+        "web-toolchain"
+      ],
+      "shared": true,
+      "holds": "@adh-features/site-homes: the 49 fleet home site modules and FLEET_HOME_SITE_IDS, built on billing, products and shipr. Copied from adhsdk's adh-site-homes."
+    },
+    {
+      "name": "web-workspace",
+      "paths": [
+        "packages/web/"
+      ],
+      "depends_on": [
+        "web-toolchain"
+      ],
+      "shared": false,
+      "holds": "The pnpm workspace root: package.json, pnpm-workspace.yaml, the lockfile and .npmrc (tsconfig.base, vitest.setup and the two presets are web-toolchain). Build configuration, no components."
+    },
+    {
+      "name": "repo-tools",
+      "paths": [
+        "tools/"
+      ],
+      "depends_on": [],
+      "shared": false,
+      "holds": "Repo-level Python scripts run by hand, each with its *_test.py beside it: family_web.py (links the one adhsdk copy and builds both submodules' web workspaces, ignored output only). Nothing imports them."
+    },
+    {
+      "name": "repo-docs",
+      "paths": [
+        "docs/",
+        "AGENTS.md",
+        "README.md"
+      ],
+      "depends_on": [],
+      "shared": false,
+      "holds": "Design specs, implementation plans, and the top-level orientation files. Prose. Named repo-docs, not docs, to keep the tier name off any import specifier."
+    },
+    {
+      "name": "repo-meta",
+      "paths": [
+        ".claude/",
+        ".gitignore",
+        ".gitmodules",
+        ".npmrc",
+        ".abstractr.json",
+        ".versionr.json",
+        ".cookr.json",
+        "VERSION",
+        "android/",
+        "windows/"
+      ],
+      "depends_on": [],
+      "shared": false,
+      "holds": "How this repo is worked on rather than what it ships: the agent instructions, .gitignore and .gitmodules, this tier map, the cookr and versionr configs, the VERSION file, and the android/ and windows/ platform slots, which hold only a README until code lands."
+    },
+    {
+      "name": "component-recipes",
+      "paths": [
+        "cookbook/"
+      ],
+      "depends_on": [],
+      "shared": false,
+      "holds": "The library cookbook (cookr format 2, rdid adhfeatures): cookbook/cookbook.json, cookbook/index.json and one versioned source-folder spec per shared component, with the code roots mapped in .cookr.json. It depends on adhsdk's and adhintegrations' cookbooks under external/. Prose."
+    },
+    {
+      "name": "vendored-family",
+      "paths": [
+        "external/"
+      ],
+      "depends_on": [],
+      "shared": false,
+      "holds": "OPAQUE. The adhsdk and adhintegrations submodules at external/adhsdk and external/adhintegrations, each pinned to a commit. Nothing here is edited (change them in their own repos, then bump the pin), and nothing in it is a component of this repo, so its files are never placed, checked or counted as this repo's exports. abstractr has no opaque-tier field, so this text is the declaration."
+    }
+  ],
+  "rules": {
+    "unmapped_path": "warn"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "format": 2,
+  "cookbook": "cookbook",
+  "dependencies": {
+    "e5c0d856-2aa0-45f3-b171-c548098fbdfb": {
+      "rdid": "adhintegrations",
+      "location": "external/adhintegrations/cookbook"
+    },
+    "eb43aec5-c57d-48c2-acc5-f3ebae99aec1": {
+      "rdid": "adhsdk",
+      "location": "external/adhsdk/cookbook"
+    }
+  },
+  "roots": [],
+  "ignore": []
+}
