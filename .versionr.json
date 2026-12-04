@@ -7,6 +7,38 @@
         "format": "version_file",
         "file": "VERSION"
       }
+    },
+    {
+      "name": "billing",
+      "path": "packages/web/packages/billing",
+      "version": {
+        "format": "package_json",
+        "file": "packages/web/packages/billing/package.json"
+      }
+    },
+    {
+      "name": "products",
+      "path": "packages/web/packages/products",
+      "version": {
+        "format": "package_json",
+        "file": "packages/web/packages/products/package.json"
+      }
+    },
+    {
+      "name": "shipr",
+      "path": "packages/web/packages/shipr",
+      "version": {
+        "format": "package_json",
+        "file": "packages/web/packages/shipr/package.json"
+      }
+    },
+    {
+      "name": "site-homes",
+      "path": "packages/web/packages/site-homes",
+      "version": {
+        "format": "package_json",
+        "file": "packages/web/packages/site-homes/package.json"
+      }
     }
   ]
 }
