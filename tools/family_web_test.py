@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import family_web  # noqa: E402
@@ -184,6 +185,17 @@ class LinkNestedTest(unittest.TestCase):
         self.assertIn("../../elsewhere", report["error"])
         self.assertEqual(fake.calls, [])
 
+    def test_link_oserror_exits_2_with_json(self):
+        root = make_root()
+        fake = FakeRun(root)
+        with mock.patch.object(Path, "symlink_to",
+                               side_effect=PermissionError(13, "Permission denied")):
+            code, report = run_main(root, fake)
+        self.assertEqual(code, 2)
+        self.assertIn("Permission denied", report["error"])
+        self.assertIn(str(root / family_web.NESTED), report["error"])
+        self.assertEqual(fake.calls, [])
+
 
 class SingleCopyTest(unittest.TestCase):
     def test_mismatched_realpath_is_not_a_single_copy(self):
@@ -264,6 +276,13 @@ class VersionTest(unittest.TestCase):
             code = family_web.main(["--root", str(root), "--version"], run=FakeRun(root))
         self.assertEqual(code, 0)
         self.assertEqual(out.getvalue(), "family_web.py 1.2.3\n")
+
+    def test_missing_version_file_exits_2_with_json(self):
+        root = make_root()
+        (root / "VERSION").unlink()
+        code, report = run_main(root, FakeRun(root), ["--root", str(root), "--version"])
+        self.assertEqual(code, 2)
+        self.assertIn("VERSION", report["error"])
 
 
 if __name__ == "__main__":

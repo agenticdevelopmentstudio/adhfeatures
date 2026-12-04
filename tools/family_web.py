@@ -32,8 +32,9 @@ match; it is for information and does not affect "ok". Exit 0 only when every
 step succeeded and single_copy is true, else 1. A step that cannot start (pnpm
 not on PATH, a stderr with no file descriptor) is recorded with "exit": null
 and an "error", the report gains a top-level "error", and the exit is 1.
-Exit 2, with {"error": "..."}, when a submodule is not checked out or the
-nested path holds a checkout.
+Exit 2, with {"error": "..."}, when a submodule is not checked out, the
+nested path holds a checkout, the symlink cannot be made, or --version cannot
+read VERSION.
 """
 from __future__ import annotations
 
@@ -147,7 +148,11 @@ def main(argv: list[str],
     root = args.root.resolve()
 
     if args.version:
-        print("family_web.py %s" % version(root))
+        try:
+            print("family_web.py %s" % version(root))
+        except OSError as exc:
+            print(json.dumps({"error": "cannot read %s: %s" % (root / "VERSION", exc)}))
+            return 2
         return 0
 
     for web, submodule in ((ADHSDK_WEB, "external/adhsdk"),
@@ -161,6 +166,11 @@ def main(argv: list[str],
         symlink = link_nested(root)
     except NestedCheckout as exc:
         print(json.dumps({"error": str(exc)}))
+        return 2
+    except OSError as exc:
+        # rmdir or symlink_to failed (permissions, a racing writer): a refusal
+        # like the ones above, not a traceback, so stdout stays one JSON object.
+        print(json.dumps({"error": "cannot link %s: %s" % (root / NESTED, exc)}))
         return 2
 
     steps = []
