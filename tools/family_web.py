@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Link one copy of adhsdk into adhintegrations, then build both web workspaces.
+
+adhintegrations' pane `link:`s `@adh-sdk/*` through its own nested
+external/adhsdk. Inside adhfeatures that nested submodule stays uninitialized,
+and this script makes it a symlink to adhfeatures' own external/adhsdk, so one
+adhsdk is on disk. It then runs:
+
+    in external/adhsdk/packages/web:
+        pnpm install --frozen-lockfile
+        pnpm --filter '<pkg>...' ... run build      (one filter per ADHSDK_PACKAGES entry)
+    in external/adhintegrations/packages/web:
+        pnpm install --frozen-lockfile
+        pnpm --filter '<pkg>...' ... run build      (one filter per INTEGRATION_PACKAGES entry)
+
+adhsdk builds first: the pane's declaration build reads adhsdk's dist/ types.
+The steps write only the submodules' git-ignored node_modules/ and dist/; the
+symlink is the one other write. The subprocesses' output goes to stderr so
+stdout stays one JSON object.
+
+Usage:
+    python3 tools/family_web.py [--root PATH] [--version]
+
+--root  the adhfeatures checkout; defaults to the one holding this script.
+
+Prints {"steps": [{"cmd": [...], "cwd": "...", "exit": n}], "symlink": "...",
+"single_copy": bool, "adhsdk_pins": {...}, "ok": bool}, stopping at the first
+failing step. "single_copy" is true when the pane's @adh-sdk/data resolves to
+adhfeatures' external/adhsdk copy. "adhsdk_pins" holds the adhsdk commit
+adhfeatures pins, the one adhintegrations' tree records, and whether they
+match; it is for information and does not affect "ok". Exit 0 only when every
+step succeeded and single_copy is true, else 1. A step that cannot start (pnpm
+not on PATH, a stderr with no file descriptor) is recorded with "exit": null
+and an "error", the report gains a top-level "error", and the exit is 1.
+Exit 2, with {"error": "..."}, when a submodule is not checked out or the
+nested path holds a checkout.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+from typing import Callable
+
+DEFAULT_ROOT = Path(__file__).resolve().parent.parent
+ADHSDK_WEB = Path("external/adhsdk/packages/web")
+INTEGRATIONS_WEB = Path("external/adhintegrations/packages/web")
+NESTED = Path("external/adhintegrations/external/adhsdk")
+# NESTED's target, relative to its parent: adhfeatures' own external/adhsdk.
+NESTED_TARGET = "../../adhsdk"
+
+# The adhsdk packages the feature packages and the pane peer on. `<name>...`
+# builds the package and everything it depends on.
+ADHSDK_PACKAGES = tuple("@adh-sdk/" + name for name in (
+    "adh", "adh-ecosystem-panes", "adh-registries", "adh-registry", "adh-sites",
+    "auth", "authentication", "crud", "dashboards", "data",
+    "ecosystem-config", "ecosystems", "gamification", "games", "knowledgebases",
+    "notebook", "organizations", "personas", "projects", "research",
+    "resource", "teams", "ui",
+))
+INTEGRATION_PACKAGES = ("@adh-integrations/hub-api", "@adh-integrations/pane")
+
+# The single-copy probe: the pane's linked @adh-sdk/data must be adhsdk's own.
+PANE_DATA = INTEGRATIONS_WEB / "packages/pane/node_modules/@adh-sdk/data"
+ADHSDK_DATA = ADHSDK_WEB / "packages/data"
+
+
+class NestedCheckout(Exception):
+    """NESTED holds something other than an empty directory or our symlink."""
+
+
+def version(root: Path) -> str:
+    return (root / "VERSION").read_text().strip()
+
+
+def build_command(packages: tuple[str, ...]) -> list[str]:
+    build = ["pnpm"]
+    for name in packages:
+        build += ["--filter", name + "..."]
+    return build + ["run", "build"]
+
+
+def commands(root: Path) -> list[tuple[list[str], Path]]:
+    """Each step's command and cwd, adhsdk's before adhintegrations'."""
+    install = ["pnpm", "install", "--frozen-lockfile"]
+    return [
+        (install, root / ADHSDK_WEB),
+        (build_command(ADHSDK_PACKAGES), root / ADHSDK_WEB),
+        (install, root / INTEGRATIONS_WEB),
+        (build_command(INTEGRATION_PACKAGES), root / INTEGRATIONS_WEB),
+    ]
+
+
+def link_nested(root: Path) -> str:
+    """Make NESTED a symlink to NESTED_TARGET. Returns "created" or "existing"."""
+    nested = root / NESTED
+    refusal = ("%s holds a checkout: run git submodule deinit "
+               "external/adhintegrations/external/adhsdk first" % nested)
+    if nested.is_symlink():
+        if os.readlink(nested) == NESTED_TARGET:
+            return "existing"
+        raise NestedCheckout("%s links to %s, not %s: remove it"
+                             % (nested, os.readlink(nested), NESTED_TARGET))
+    if nested.is_dir():
+        if any(nested.iterdir()):
+            raise NestedCheckout(refusal)
+        nested.rmdir()
+    elif nested.exists():
+        raise NestedCheckout(refusal)
+    nested.symlink_to(NESTED_TARGET)
+    return "created"
+
+
+def single_copy(root: Path) -> bool:
+    return os.path.realpath(root / PANE_DATA) == os.path.realpath(root / ADHSDK_DATA)
+
+
+def pinned_commit(repo: Path, run: Callable[..., subprocess.CompletedProcess]) -> str | None:
+    """The external/adhsdk gitlink commit recorded in repo's HEAD tree, or None."""
+    try:
+        result = run(["git", "-C", str(repo), "ls-tree", "HEAD", "external/adhsdk"],
+                     capture_output=True, text=True)
+    except OSError:
+        return None
+    fields = (result.stdout or "").split()
+    if result.returncode != 0 or len(fields) < 3 or fields[1] != "commit":
+        return None
+    return fields[2]
+
+
+def adhsdk_pins(root: Path, run: Callable[..., subprocess.CompletedProcess]) -> dict:
+    adhfeatures = pinned_commit(root, run)
+    adhintegrations = pinned_commit(root / "external/adhintegrations", run)
+    return {"adhfeatures": adhfeatures, "adhintegrations": adhintegrations,
+            "match": adhfeatures is not None and adhfeatures == adhintegrations}
+
+
+def main(argv: list[str],
+         run: Callable[..., subprocess.CompletedProcess] = subprocess.run) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--root", type=Path, default=DEFAULT_ROOT)
+    parser.add_argument("--version", action="store_true")
+    args = parser.parse_args(argv)
+    root = args.root.resolve()
+
+    if args.version:
+        print("family_web.py %s" % version(root))
+        return 0
+
+    for web, submodule in ((ADHSDK_WEB, "external/adhsdk"),
+                           (INTEGRATIONS_WEB, "external/adhintegrations")):
+        if not (root / web / "package.json").is_file():
+            print(json.dumps({"error": "%s is missing: run git submodule update --init %s"
+                              % (root / web / "package.json", submodule)}))
+            return 2
+
+    try:
+        symlink = link_nested(root)
+    except NestedCheckout as exc:
+        print(json.dumps({"error": str(exc)}))
+        return 2
+
+    steps = []
+    report = {"steps": steps, "symlink": symlink, "single_copy": False,
+              "adhsdk_pins": {}, "ok": True}
+    for cmd, cwd in commands(root):
+        try:
+            result = run(cmd, cwd=cwd, stdout=sys.stderr)
+        except OSError as exc:
+            # pnpm not on PATH (FileNotFoundError), or a sys.stderr with no file
+            # descriptor (io.UnsupportedOperation): a failed step, not a traceback,
+            # so stdout still carries the JSON report.
+            steps.append({"cmd": cmd, "cwd": str(cwd), "exit": None, "error": str(exc)})
+            report.update(ok=False, error="%s: %s" % (cmd[0], exc))
+            break
+        steps.append({"cmd": cmd, "cwd": str(cwd), "exit": result.returncode})
+        if result.returncode != 0:
+            report["ok"] = False
+            break
+
+    report["single_copy"] = single_copy(root)
+    if not report["single_copy"]:
+        report["ok"] = False
+    report["adhsdk_pins"] = adhsdk_pins(root, run)
+    print(json.dumps(report))
+    return 0 if report["ok"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
