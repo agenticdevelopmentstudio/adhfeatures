@@ -7,7 +7,7 @@ It exists because two hosts mount "Products": the hub at `/<workspace>/products`
 
 The package has three entries: the barrel (`.`), `./topics` and `./sources.css`. The barrel is a client module end to end (the feature composes client panes, and the build hoists the directive over its chunk). The rail is plain data, so `./topics` is its own directive-free entry that a Server Component can import to read a topic's id or label without loading the feature onto the client.
 
-The Integrations topic mounts the integrations pane described by the [adhintegrations pane recipe](cookbook:e5c0d856-2aa0-45f3-b171-c548098fbdfb/fe75c37d-af15-4409-8a51-fb9a8d87d88d). The Product site row, `visibleProductTopics` and `runAtProductSite` are the rail half of the console rule that adhsdk's [Product Admin Site recipe](cookbook:eb43aec5-c57d-48c2-acc5-f3ebae99aec1/2cb51edd-84c5-448a-a5dc-134d3f8b6c1c) describes; that recipe still names adhsdk's own `adh-products` copy of `topics.ts` as the source until Phase 8 of the repo split, and this package is a copy made from it, the one hosts now import. Nothing in this package refers to, redirects or retires adhsdk's copy.
+The Integrations topic mounts the integrations pane described by the [adhintegrations pane recipe](cookbook:e5c0d856-2aa0-45f3-b171-c548098fbdfb/fe75c37d-af15-4409-8a51-fb9a8d87d88d). The Product site row, `visibleProductTopics` and `runAtProductSite` are the rail half of the console rule that adhsdk's [Product Admin Site recipe](cookbook:eb43aec5-c57d-48c2-acc5-f3ebae99aec1/2cb51edd-84c5-448a-a5dc-134d3f8b6c1c) describes; that recipe names this package's `topics.ts` as the source.
 
 The source is hard-coded English, has no analytics or logger of its own, and holds no secrets.
 

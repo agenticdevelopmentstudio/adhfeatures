@@ -3,11 +3,11 @@
   "meta": {
     "title": "Products",
     "type": "ingredient",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "status": "review",
     "language": "en",
     "created": "2026-12-03",
-    "modified": "2026-12-03",
+    "modified": "2026-12-04",
     "author": "mfullerton",
     "copyright": "2026 mfullerton",
     "license": "MIT",
@@ -45,7 +45,7 @@
     "approved-date": "",
     "id": "7662b73b-7d6e-4ba3-867d-bf3c168828cd"
   },
-  "synced": "6d8d9d48e6ce4e6b",
+  "synced": "7327683379336fe1",
   "parts": [
     {"part": "intro"},
     {"part": "overview", "heading": "Overview"},
