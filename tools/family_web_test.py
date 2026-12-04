@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from unittest import mock
 
@@ -251,8 +251,15 @@ class PinsTest(unittest.TestCase):
         fake = FakeRun(root, shas={
             root: ADHSDK_SHA,
             (root / "external/adhintegrations").resolve(): INTEGRATIONS_SHA})
-        code, report = run_main(root, fake)
+        err = io.StringIO()
+        with redirect_stderr(err):
+            code, report = run_main(root, fake)
         self.assertEqual(code, 0)  # informational: a mismatch does not fail the run
+        self.assertTrue(report["ok"])
+        self.assertEqual(len(report["warnings"]), 1)
+        self.assertIn(ADHSDK_SHA, report["warnings"][0])
+        self.assertIn(INTEGRATIONS_SHA, report["warnings"][0])
+        self.assertEqual(err.getvalue(), "warning: %s\n" % report["warnings"][0])
         self.assertEqual(report["adhsdk_pins"], {
             "adhfeatures": ADHSDK_SHA, "adhintegrations": INTEGRATIONS_SHA,
             "match": False})
@@ -266,6 +273,7 @@ class PinsTest(unittest.TestCase):
         root = make_root()
         _, report = run_main(root, FakeRun(root))
         self.assertTrue(report["adhsdk_pins"]["match"])
+        self.assertNotIn("warnings", report)
 
 
 class VersionTest(unittest.TestCase):

@@ -28,7 +28,9 @@ Prints {"steps": [{"cmd": [...], "cwd": "...", "exit": n}], "symlink": "...",
 failing step. "single_copy" is true when the pane's @adh-sdk/data resolves to
 adhfeatures' external/adhsdk copy. "adhsdk_pins" holds the adhsdk commit
 adhfeatures pins, the one adhintegrations' tree records, and whether they
-match; it is for information and does not affect "ok". Exit 0 only when every
+match; it is for information and does not affect "ok". When they differ (or
+either is unknown) the report gains "warnings": [...] and stderr gets one
+"warning: ..." line. Exit 0 only when every
 step succeeded and single_copy is true, else 1. A step that cannot start (pnpm
 not on PATH, a stderr with no file descriptor) is recorded with "exit": null
 and an "error", the report gains a top-level "error", and the exit is 1.
@@ -194,7 +196,14 @@ def main(argv: list[str],
     report["single_copy"] = single_copy(root)
     if not report["single_copy"]:
         report["ok"] = False
-    report["adhsdk_pins"] = adhsdk_pins(root, run)
+    pins = report["adhsdk_pins"] = adhsdk_pins(root, run)
+    if not pins["match"]:
+        # Informational (design: pin drift is a consumer step), so ok stays as
+        # is, but the drift is said out loud rather than buried in the pins.
+        warning = ("adhsdk pins differ: adhfeatures pins %s, adhintegrations pins %s"
+                   % (pins["adhfeatures"], pins["adhintegrations"]))
+        report["warnings"] = [warning]
+        print("warning: " + warning, file=sys.stderr)
     print(json.dumps(report))
     return 0 if report["ok"] else 1
 
