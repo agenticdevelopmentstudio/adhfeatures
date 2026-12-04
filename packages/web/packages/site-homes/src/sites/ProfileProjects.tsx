@@ -7,9 +7,10 @@ import type { ProfilePrincipal } from '@adh-sdk/adh/profile'
  * `@adh-sdk/adh/home`).
  *
  * Lives here, in the site, rather than in `@adh-sdk/projects`: it imports the adh
- * vocabulary tier (`@adh-sdk/adh/profile`) directly, which a portable feature package may
- * not do (`tools/check_boundaries.py`) — a site is a consumer of that vocabulary, not a package
- * other products reuse, and this component's whole job is rendering one site's `profileSection`.
+ * vocabulary tier (`@adh-sdk/adh/profile`) directly, which adhsdk's portable feature packages
+ * may not do (a rule adhsdk enforces in its own repo; here the file sits in the
+ * web-features-site-homes tier of .abstractr.json) — a site is a consumer of that vocabulary,
+ * not a package other products reuse, and this component's whole job is rendering one site's `profileSection`.
  *
  * Renders the empty state ONLY, and that is a correct, current statement rather than an
  * unfinished one: `projectsInProject` (in `backend/src/adh/src/db/schema/project.ts`) has no

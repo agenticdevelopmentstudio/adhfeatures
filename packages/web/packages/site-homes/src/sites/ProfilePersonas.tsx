@@ -12,8 +12,9 @@ import { useClientHost } from '@adh-sdk/adh/header'
  *
  * Lives here, in the site, rather than in `@adh-sdk/personas`: it imports the adh
  * vocabulary tier (`@adh-sdk/adh/profile`, `@adh-sdk/adh-registry`,
- * `@adh-sdk/adh/header`) directly, which a portable feature package may not do
- * (`tools/check_boundaries.py`) — a site is a consumer of that vocabulary, not a package other
+ * `@adh-sdk/adh/header`) directly, which adhsdk's portable feature packages may not do
+ * (a rule adhsdk enforces in its own repo; here the file sits in the web-features-site-homes
+ * tier of .abstractr.json) — a site is a consumer of that vocabulary, not a package other
  * products reuse, and this component's whole job is rendering one site's `profileSection`.
  *
  * `ProfileView` (`packages/web/packages/adh/src/profile/ProfileView.tsx`) renders `UserCard`

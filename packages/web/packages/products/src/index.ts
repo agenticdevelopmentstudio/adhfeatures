@@ -11,9 +11,9 @@
 // switch is two features with one name; the switch lives here and each host passes only what is
 // genuinely its own — where it is mounted, and the seams it can answer.
 //
-// Why the `adh-` prefix: it composes @adh-sdk/adh-ecosystem-panes and adh's help store,
-// both VOCABULARY, which mechanism may not import (tools/check_boundaries.py). See
-// `comment:tier` in package.json.
+// Its tier is web-features-products in .abstractr.json. It composes
+// @adh-sdk/adh-ecosystem-panes and adh's help store, peers linked from the adhsdk
+// submodule. See `comment:tier` in package.json.
 
 export { ProductsFeature, PRODUCT_TOPIC_CONFIGS, type ProductsFeatureProps } from "./ProductsFeature";
 

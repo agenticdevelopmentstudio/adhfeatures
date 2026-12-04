@@ -40,7 +40,7 @@
       "implementations": [
         {
           "conformance": {
-            "hash": "sha256:c68813fb7fae84660603ca393de1c944bfba35c6ff1e91392104cf20cc6e8802",
+            "hash": "sha256:f2524d91d3e7a027ee7e4dd698c4fbc511b73643c1b7799bc05a62ce177498d2",
             "state": "confirmed",
             "version": "1.0.0"
           },
@@ -56,7 +56,7 @@
       "implementations": [
         {
           "conformance": {
-            "hash": "sha256:e234739bf630b1b8b94e5cbffb78618a9907d12f88bfda0f1f3b5e56331b2970",
+            "hash": "sha256:6e7deaf9d5e49b1271c4ea9054a7706dfac4193b9ca479245131d7958096341f",
             "state": "confirmed",
             "version": "1.0.0"
           },
