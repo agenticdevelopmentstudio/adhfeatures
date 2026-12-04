@@ -3,7 +3,24 @@
     "id": "d7562605-470c-4d4a-8a33-c082bf44ede3",
     "rdid": "adhfeatures"
   },
-  "entries": {},
+  "entries": {
+    "7336bd7d-4c87-4fbb-aef1-abdb95eb0607": {
+      "implementations": [
+        {
+          "conformance": {
+            "hash": "sha256:bdc022d4e824286ee25ec56ac4f7acb432e073807ea892c29b2ff8bbc22acc26",
+            "state": "confirmed",
+            "version": "1.0.0"
+          },
+          "location": "packages/web/packages/shipr/src/",
+          "platform": "web"
+        }
+      ],
+      "kind": "ingredient",
+      "path": "features/shipr",
+      "rdid": "adhfeatures.ingredient.features.shipr"
+    }
+  },
   "foreign": {},
   "format": 2
 }

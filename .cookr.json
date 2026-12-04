@@ -11,6 +11,13 @@
       "location": "external/adhsdk/cookbook"
     }
   },
-  "roots": [],
+  "roots": [
+    {
+      "path": "packages/web/packages/shipr/src",
+      "platform": "web",
+      "kind": "ui",
+      "group": "features/shipr"
+    }
+  ],
   "ignore": []
 }
