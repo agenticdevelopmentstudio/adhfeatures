@@ -18,7 +18,6 @@ See [AGENTS.md](../AGENTS.md) for the full orientation.
 | `cookbook/` | cookr format-2 cookbook, `rdid: adhfeatures`; depends on adhsdk's and adhintegrations' cookbooks |
 | `external/adhsdk`, `external/adhintegrations` | submodules, read-only here |
 | `android/`, `windows/` | platform slots, no code yet |
-| `docs/` | specs and plans |
 
 The repo root has no `package.json`. Each platform folder is its own build root.
 Tiers are declared in `.abstractr.json` (`abstractr map`).

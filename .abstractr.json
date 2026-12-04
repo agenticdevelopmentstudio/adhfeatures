@@ -83,13 +83,12 @@
     {
       "name": "repo-docs",
       "paths": [
-        "docs/",
         "AGENTS.md",
         "README.md"
       ],
       "depends_on": [],
       "shared": false,
-      "holds": "Design specs, implementation plans, and the top-level orientation files. Prose. Named repo-docs, not docs, to keep the tier name off any import specifier."
+      "holds": "The top-level orientation files (the split's specs and plans live in adhintegrations' docs/). Prose. Named repo-docs, not docs, to keep the tier name off any import specifier."
     },
     {
       "name": "repo-meta",

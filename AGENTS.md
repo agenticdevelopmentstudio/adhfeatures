@@ -9,7 +9,10 @@ underneath) and adhintegrations (the integrations tier). It holds the product
 features that were `@adh-sdk/adh-billing`, `adh-products`, `adh-site-homes` and
 `shipr`: they are now `@adh-features/billing`, `products`, `site-homes` and
 `shipr`, each with the same public exports. See
-[`docs/superpowers/specs/2026-12-03-three-repo-split-design.md`](docs/superpowers/specs/2026-12-03-three-repo-split-design.md).
+adhintegrations'
+[`docs/superpowers/specs/2026-12-03-three-repo-split-design.md`](https://github.com/agenticdevelopmentstudio/adhintegrations/blob/main/docs/superpowers/specs/2026-12-03-three-repo-split-design.md)
+(also under `external/adhintegrations/docs/` once the submodule is checked out).
+This repo has no `docs/`: the split's specs and plans live in adhintegrations.
 
 adhsdk and adhintegrations are submodules at `external/adhsdk` and
 `external/adhintegrations`, so this repo builds and tests on its own. Each
@@ -33,12 +36,11 @@ its conventional manifest file lives there.
 | `cookbook/` | the cookr format-2 cookbook (`rdid: adhfeatures`); depends on adhsdk's and adhintegrations' cookbooks |
 | `external/adhsdk` | adhsdk submodule (read-only here) |
 | `external/adhintegrations` | adhintegrations submodule (read-only here); its nested `external/adhsdk` stays uninitialized |
-| `docs/` | specs and plans |
 
 ## Where to look first
 
-- Design: [`docs/superpowers/specs/`](docs/superpowers/specs/)
-- Implementation plans: [`docs/superpowers/plans/`](docs/superpowers/plans/)
+- Design: adhintegrations' [`docs/superpowers/specs/`](https://github.com/agenticdevelopmentstudio/adhintegrations/tree/main/docs/superpowers/specs/)
+- Implementation plans: adhintegrations' [`docs/superpowers/plans/`](https://github.com/agenticdevelopmentstudio/adhintegrations/tree/main/docs/superpowers/plans/)
 - Repo conventions, build commands, ground rules →
   [`.claude/CLAUDE.md`](.claude/CLAUDE.md)
 - The cookbook spec corpus (cookr format 2) → [`cookbook/`](cookbook/), indexed
