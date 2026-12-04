@@ -1,0 +1,10 @@
+
+- **Null and empty**: The placeholder sites take no sub-path, so an empty segment list is their only valid path; a persona roster that is empty gives the empty sentence rather than a heading; an absent host seam leaves the feature's own default in place (no transfer section, no chat facet, token scoping); an absent `ecosystemId` option makes the all-data pane span the whole workspace. MUST.
+- **Boundary**: Forty-nine ids, 49 export keys, 49 tsup site entries and 49 site files, with three helpers making 52 files; the `.` entry is the only one outside the 49. A 50th site added to one list and not the others fails the matching test. MUST.
+- **Concurrent access**: Module-level values (`RESERVED_SLUGS`, the persona-memory tables, the research `workspaceHref`) are computed once and read-only; each model is a plain object shared by every mount and holds no state. MUST.
+- **Error states**: A path the grammar refuses is the not-found response (`noSubPath`, `billing`, `storage`); a Products panel id outside the seam renders the raw id so that the gap names itself; load failures belong to the features a model mounts. MUST.
+- **Offline**: The package does no network work of its own. Nothing in a model reacts to connectivity; the composed features own their reads. SHOULD.
+- **Stale counts in prose**: The comments in `src/index.ts` and `package.json` and one in `tsup.config.ts` still say 48 where the lists hold 49; the tests assert 49. MUST.
+- **dynamic-import-failure**: NEEDS REVIEW: Not implemented in source. The lazy panes (the knowledge-bases pane in `personabuilder` and `personas`, and the dashboards, all-data and billing panes in `feature-panels`) give `next/dynamic` a loading component only and no error fallback, so what a viewer sees when the chunk fails to load is not defined here; a decision from the owner of the shell's error boundary, or a test that fails a chunk, would settle it.
+- **Helper placement**: A helper left in `src/sites` that is not on the helper list in the test would be read as a site and fail the sources check. MUST.
+

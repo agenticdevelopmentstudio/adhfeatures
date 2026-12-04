@@ -29,6 +29,12 @@
       "platform": "web",
       "kind": "ui",
       "group": "features/products"
+    },
+    {
+      "path": "packages/web/packages/site-homes/src",
+      "platform": "web",
+      "kind": "ui",
+      "group": "features/site-homes"
     }
   ],
   "ignore": []
