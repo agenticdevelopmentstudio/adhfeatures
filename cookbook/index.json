@@ -4,6 +4,22 @@
     "rdid": "adhfeatures"
   },
   "entries": {
+    "5b817ab4-0e67-40fa-a081-4c5d9dab6e62": {
+      "implementations": [
+        {
+          "conformance": {
+            "hash": "sha256:b4ae6177e75831b35334cee431a39d90133ed99f0f5faf276ab8b003c79c2210",
+            "state": "confirmed",
+            "version": "1.0.0"
+          },
+          "location": "packages/web/packages/billing/src/",
+          "platform": "web"
+        }
+      ],
+      "kind": "ingredient",
+      "path": "features/billing",
+      "rdid": "adhfeatures.ingredient.features.billing"
+    },
     "7336bd7d-4c87-4fbb-aef1-abdb95eb0607": {
       "implementations": [
         {

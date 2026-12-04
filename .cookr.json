@@ -17,6 +17,12 @@
       "platform": "web",
       "kind": "ui",
       "group": "features/shipr"
+    },
+    {
+      "path": "packages/web/packages/billing/src",
+      "platform": "web",
+      "kind": "ui",
+      "group": "features/billing"
     }
   ],
   "ignore": []
