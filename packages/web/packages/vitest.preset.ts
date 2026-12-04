@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { defineConfig } from 'vitest/config'
 
@@ -43,18 +43,52 @@ export function assertFeaturePackageDir(packageDir: string): string {
   return packageDir
 }
 
+/**
+ * Every third-party package the feature package declares and has installed.
+ *
+ * Deduping `react` alone is not enough. A linked family package's own imports
+ * (`@adh-sdk/ui` -> `lucide-react`, `@base-ui/react`; `@adh-sdk/resource` ->
+ * `next/navigation`) resolve into the submodule's node_modules, and that copy's
+ * `import 'react'` / `require('react')` finds the submodule's React even with the
+ * submodule inlined below; the hooks then fail with "Cannot read properties of null
+ * (reading 'useContext')". Deduping the library itself loads the package's own copy,
+ * which sits beside the package's own React.
+ *
+ * A feature package already declares, as devDependencies, the libraries its linked
+ * peers need, so its manifest is the list. `link:` / `workspace:` specs are the
+ * family packages themselves, which must keep resolving to their own source. Vite
+ * dedupes by resolving from the package root, so a name that is not installed there
+ * is left out.
+ */
+export function defaultDedupe(packageDir: string): string[] {
+  const manifest = JSON.parse(readFileSync(join(packageDir, 'package.json'), 'utf8')) as Record<
+    string,
+    Record<string, string> | undefined
+  >
+  const specs = {
+    ...manifest.peerDependencies,
+    ...manifest.devDependencies,
+    ...manifest.dependencies,
+  }
+  const thirdParty = Object.entries(specs)
+    .filter(([, spec]) => !spec.startsWith('link:') && !spec.startsWith('workspace:'))
+    .map(([name]) => name)
+    .filter((name) => existsSync(join(packageDir, 'node_modules', name)))
+  return [...new Set(['react', 'react-dom', ...thirdParty])].sort()
+}
+
 export function featureVitest(
   opts: { passWithNoTests?: boolean; setupFiles?: string[]; dedupe?: string[] } = {},
 ) {
   // A per-package config is only ever loaded by that package's own `test` script, so
   // cwd IS the package; assert it rather than let a wrong cwd scan the wrong `src`.
-  assertFeaturePackageDir(process.cwd())
+  const packageDir = assertFeaturePackageDir(process.cwd())
 
   return defineConfig({
     // A `link:`ed `@adh-sdk` / `@adh-integrations` package resolves by real path into
     // a submodule, so without this it loads that submodule's own React next to the
     // package's React.
-    resolve: { dedupe: opts.dedupe ?? ['react', 'react-dom'] },
+    resolve: { dedupe: opts.dedupe ?? defaultDedupe(packageDir) },
     test: {
       // `dedupe` only reaches imports Vite transforms. A dependency of a `link:`ed
       // family package (`@tanstack/react-query`, `@base-ui/react`, ...) resolves into
