@@ -3,7 +3,10 @@ import { dirname, join, resolve } from 'node:path'
 import { defineConfig } from 'vitest/config'
 
 // Single source of the feature-package vitest config (DRY), mirrored from
-// adhintegrations' packages/web/packages/vitest.preset.ts. Self-contained so
+// adhintegrations' packages/web/packages/vitest.preset.ts. The dedupe block (marked
+// below) is the same in both files, and vitest.preset.test.ts beside each copy pins
+// its behaviour; the rest differs only in names and the submodules it inlines, so
+// never sync by copying one file over the other. Self-contained so
 // `pnpm --filter @adh-features/<pkg> run test` (cwd = the package) discovers
 // src/**/*.test.ts(x). Reuses the workspace-root setup file (packages/web/
 // vitest.setup.ts) for its ResizeObserver / localStorage / matchMedia shims (jsdom
