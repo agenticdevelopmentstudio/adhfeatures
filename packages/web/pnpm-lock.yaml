@@ -47,12 +47,18 @@ importers:
         specifier: ^1.16.0
         version: 1.87.0(@types/react@19.2.18)(react@19.3.1)
     devDependencies:
+      '@adh-integrations/hub-api':
+        specifier: link:../../../../external/adhintegrations/packages/web/packages/hub-api
+        version: link:../../../../external/adhintegrations/packages/web/packages/hub-api
       '@adh-integrations/pane':
         specifier: link:../../../../external/adhintegrations/packages/web/packages/pane
         version: link:../../../../external/adhintegrations/packages/web/packages/pane
       '@adh-sdk/auth':
         specifier: link:../../../../external/adhsdk/packages/web/packages/auth
         version: link:../../../../external/adhsdk/packages/web/packages/auth
+      '@adh-sdk/crud':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/crud
+        version: link:../../../../external/adhsdk/packages/web/packages/crud
       '@adh-sdk/data':
         specifier: link:../../../../external/adhsdk/packages/web/packages/data
         version: link:../../../../external/adhsdk/packages/web/packages/data
@@ -132,6 +138,9 @@ importers:
         specifier: ^1.16.0
         version: 1.87.0(@types/react@19.2.18)(react@19.3.1)
     devDependencies:
+      '@adh-integrations/hub-api':
+        specifier: link:../../../../external/adhintegrations/packages/web/packages/hub-api
+        version: link:../../../../external/adhintegrations/packages/web/packages/hub-api
       '@adh-integrations/pane':
         specifier: link:../../../../external/adhintegrations/packages/web/packages/pane
         version: link:../../../../external/adhintegrations/packages/web/packages/pane
@@ -150,6 +159,9 @@ importers:
       '@adh-sdk/authentication':
         specifier: link:../../../../external/adhsdk/packages/web/packages/features/authentication
         version: link:../../../../external/adhsdk/packages/web/packages/features/authentication
+      '@adh-sdk/crud':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/crud
+        version: link:../../../../external/adhsdk/packages/web/packages/crud
       '@adh-sdk/data':
         specifier: link:../../../../external/adhsdk/packages/web/packages/data
         version: link:../../../../external/adhsdk/packages/web/packages/data
@@ -238,12 +250,18 @@ importers:
         specifier: ^1.16.0
         version: 1.87.0(@types/react@19.2.18)(react@19.3.1)
     devDependencies:
+      '@adh-integrations/hub-api':
+        specifier: link:../../../../external/adhintegrations/packages/web/packages/hub-api
+        version: link:../../../../external/adhintegrations/packages/web/packages/hub-api
       '@adh-integrations/pane':
         specifier: link:../../../../external/adhintegrations/packages/web/packages/pane
         version: link:../../../../external/adhintegrations/packages/web/packages/pane
       '@adh-sdk/auth':
         specifier: link:../../../../external/adhsdk/packages/web/packages/auth
         version: link:../../../../external/adhsdk/packages/web/packages/auth
+      '@adh-sdk/crud':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/crud
+        version: link:../../../../external/adhsdk/packages/web/packages/crud
       '@adh-sdk/data':
         specifier: link:../../../../external/adhsdk/packages/web/packages/data
         version: link:../../../../external/adhsdk/packages/web/packages/data
@@ -328,6 +346,9 @@ importers:
       '@adh-features/shipr':
         specifier: workspace:*
         version: link:../shipr
+      '@adh-integrations/hub-api':
+        specifier: link:../../../../external/adhintegrations/packages/web/packages/hub-api
+        version: link:../../../../external/adhintegrations/packages/web/packages/hub-api
       '@adh-integrations/pane':
         specifier: link:../../../../external/adhintegrations/packages/web/packages/pane
         version: link:../../../../external/adhintegrations/packages/web/packages/pane
@@ -349,6 +370,9 @@ importers:
       '@adh-sdk/authentication':
         specifier: link:../../../../external/adhsdk/packages/web/packages/features/authentication
         version: link:../../../../external/adhsdk/packages/web/packages/features/authentication
+      '@adh-sdk/crud':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/crud
+        version: link:../../../../external/adhsdk/packages/web/packages/crud
       '@adh-sdk/dashboards':
         specifier: link:../../../../external/adhsdk/packages/web/packages/features/dashboards
         version: link:../../../../external/adhsdk/packages/web/packages/features/dashboards
@@ -388,6 +412,9 @@ importers:
       '@adh-sdk/teams':
         specifier: link:../../../../external/adhsdk/packages/web/packages/features/teams
         version: link:../../../../external/adhsdk/packages/web/packages/features/teams
+      '@adh-sdk/ui':
+        specifier: link:../../../../external/adhsdk/packages/web/packages/ui
+        version: link:../../../../external/adhsdk/packages/web/packages/ui
       '@testing-library/react':
         specifier: ^16.3.2
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.2.3(@types/react@19.2.18))(@types/react@19.2.18)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
