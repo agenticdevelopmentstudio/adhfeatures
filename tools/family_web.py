@@ -16,8 +16,9 @@ adhsdk is on disk. It then runs:
 adhsdk builds first: the pane's declaration build reads adhsdk's dist/ types.
 The steps write only the submodules' git-ignored node_modules/ and dist/; the
 symlink is the one other write, plus `fetch.recurseSubmodules = false` in
-adhintegrations' local git config (see link_nested). The subprocesses' output goes to stderr so
-stdout stays one JSON object.
+adhintegrations' local git config (see stop_fetch_recursing). Undo that write with
+`git -C external/adhintegrations config --unset fetch.recurseSubmodules`. The
+subprocesses' output goes to stderr so stdout stays one JSON object.
 
 Usage:
     python3 tools/family_web.py [--root PATH] [--version]
@@ -25,9 +26,11 @@ Usage:
 --root  the adhfeatures checkout; defaults to the one holding this script.
 
 Prints {"steps": [{"cmd": [...], "cwd": "...", "exit": n}], "symlink": "...",
-"single_copy": bool, "adhsdk_pins": {...}, "ok": bool}, stopping at the first
-failing step. "single_copy" is true when the pane's @adh-sdk/data resolves to
-adhfeatures' external/adhsdk copy. "adhsdk_pins" holds the adhsdk commit
+"fetch_recurse": "...", "single_copy": bool, "adhsdk_pins": {...}, "ok": bool},
+stopping at the first failing step. "fetch_recurse" is what happened to the fetch
+switch: "set", "unchanged", "not a checkout", or "failed: <git's error>"; a
+failure adds a warning and does not affect "ok". "single_copy" is true when the
+pane's @adh-sdk/data resolves to adhfeatures' external/adhsdk copy. "adhsdk_pins" holds the adhsdk commit
 adhfeatures pins, the one adhintegrations' tree records, and whether they
 match; it is for information and does not affect "ok". When they differ (or
 either is unknown) the report gains "warnings": [...] and stderr gets one
@@ -71,6 +74,9 @@ INTEGRATION_PACKAGES = ("@adh-integrations/hub-api", "@adh-integrations/pane")
 PANE_DATA = INTEGRATIONS_WEB / "packages/pane/node_modules/@adh-sdk/data"
 ADHSDK_DATA = ADHSDK_WEB / "packages/data"
 
+# adhintegrations' local git config switch that stops a fetch recursing into the link.
+FETCH_RECURSE = "fetch.recurseSubmodules"
+
 
 class NestedCheckout(Exception):
     """NESTED holds something other than an empty directory or our symlink."""
@@ -98,7 +104,16 @@ def commands(root: Path) -> list[tuple[list[str], Path]]:
     ]
 
 
-def stop_fetch_recursing(root: Path) -> None:
+def _git_config(family: Path, *args: str) -> subprocess.CompletedProcess | None:
+    """`git -C family config --local args...`; None when git cannot start."""
+    try:
+        return subprocess.run(["git", "-C", str(family), "config", "--local", *args],
+                              capture_output=True, text=True)
+    except OSError:
+        return None
+
+
+def stop_fetch_recursing(root: Path) -> str:
     """Set `fetch.recurseSubmodules = false` in adhintegrations' local git config.
 
     With NESTED a symlink, a plain `git fetch` inside adhintegrations recurses into
@@ -107,27 +122,33 @@ def stop_fetch_recursing(root: Path) -> None:
     A per-submodule `fetchRecurseSubmodules=false` does not stop it; only the
     repo-wide switch does. Local config only; a path that is not a git checkout is
     left alone (git would otherwise write to whatever repo encloses it).
+
+    Returns "set", "unchanged" (already false), "not a checkout", or
+    "failed: <why>", which `main` reports as a warning.
     """
     family = root / NESTED.parent.parent
     if not (family / ".git").exists():
-        return
-    try:
-        subprocess.run(["git", "-C", str(family), "config", "fetch.recurseSubmodules",
-                        "false"], capture_output=True)
-    except OSError:
-        pass
+        return "not a checkout"
+    current = _git_config(family, "--get", FETCH_RECURSE)
+    if current is None:
+        return "failed: git could not start"
+    if current.returncode == 0 and current.stdout.strip() == "false":
+        return "unchanged"
+    result = _git_config(family, FETCH_RECURSE, "false")
+    if result is None or result.returncode != 0:
+        why = result.stderr.strip() if result is not None else "git could not start"
+        return "failed: git config %s false: %s" % (FETCH_RECURSE, why)
+    return "set"
 
 
 def link_nested(root: Path) -> str:
     """Make NESTED a symlink to NESTED_TARGET. Returns "created" or "existing".
-
-    Either way adhintegrations is set not to recurse into it on fetch."""
+    `main` then sets adhintegrations not to recurse into it on fetch."""
     nested = root / NESTED
     refusal = ("%s holds a checkout: run git submodule deinit "
                "external/adhintegrations/external/adhsdk first" % nested)
     if nested.is_symlink():
         if os.readlink(nested) == NESTED_TARGET:
-            stop_fetch_recursing(root)
             return "existing"
         raise NestedCheckout("%s links to %s, not %s: remove it"
                              % (nested, os.readlink(nested), NESTED_TARGET))
@@ -138,7 +159,6 @@ def link_nested(root: Path) -> str:
     elif nested.exists():
         raise NestedCheckout(refusal)
     nested.symlink_to(NESTED_TARGET)
-    stop_fetch_recursing(root)
     return "created"
 
 
@@ -201,8 +221,12 @@ def main(argv: list[str],
         return 2
 
     steps = []
-    report = {"steps": steps, "symlink": symlink, "single_copy": False,
-              "adhsdk_pins": {}, "ok": True}
+    report = {"steps": steps, "symlink": symlink, "fetch_recurse": stop_fetch_recursing(root),
+              "single_copy": False, "adhsdk_pins": {}, "ok": True}
+    warnings = []
+    if report["fetch_recurse"].startswith("failed"):
+        warnings.append("adhintegrations' fetch.recurseSubmodules is not false (%s), so a "
+                        "git fetch there fails on the link" % report["fetch_recurse"])
     for cmd, cwd in commands(root):
         try:
             result = run(cmd, cwd=cwd, stdout=sys.stderr)
@@ -225,10 +249,12 @@ def main(argv: list[str],
     if not pins["match"]:
         # Informational (design: pin drift is a consumer step), so ok stays as
         # is, but the drift is said out loud rather than buried in the pins.
-        warning = ("adhsdk pins differ: adhfeatures pins %s, adhintegrations pins %s"
-                   % (pins["adhfeatures"], pins["adhintegrations"]))
-        report["warnings"] = [warning]
-        print("warning: " + warning, file=sys.stderr)
+        warnings.append("adhsdk pins differ: adhfeatures pins %s, adhintegrations pins %s"
+                        % (pins["adhfeatures"], pins["adhintegrations"]))
+    if warnings:
+        report["warnings"] = warnings
+        for warning in warnings:
+            print("warning: " + warning, file=sys.stderr)
     print(json.dumps(report))
     return 0 if report["ok"] else 1
 

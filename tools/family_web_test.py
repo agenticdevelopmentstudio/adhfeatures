@@ -165,7 +165,10 @@ class LinkNestedTest(unittest.TestCase):
         root = make_root()
         family = self._git_integrations(root)
         self.assertIsNone(self._fetch_setting(family))
-        self.assertEqual(family_web.link_nested(root), "created")
+        code, report = run_main(root, FakeRun(root))
+        self.assertEqual(code, 0)
+        self.assertEqual(report["symlink"], "created")
+        self.assertEqual(report["fetch_recurse"], "set")
         self.assertEqual(self._fetch_setting(family), "false")
 
     def test_existing_link_also_gets_the_fetch_setting(self):
@@ -174,8 +177,39 @@ class LinkNestedTest(unittest.TestCase):
         nested = root / family_web.NESTED
         nested.rmdir()
         nested.symlink_to("../../adhsdk")
-        self.assertEqual(family_web.link_nested(root), "existing")
+        code, report = run_main(root, FakeRun(root))
+        self.assertEqual(report["symlink"], "existing")
+        self.assertEqual(report["fetch_recurse"], "set")
         self.assertEqual(self._fetch_setting(family), "false")
+
+    def test_a_setting_already_false_is_reported_unchanged(self):
+        root = make_root()
+        family = self._git_integrations(root)
+        run_main(root, FakeRun(root))
+        code, report = run_main(root, FakeRun(root))
+        self.assertEqual(report["fetch_recurse"], "unchanged")
+        self.assertNotIn("warnings", report)
+
+    def test_a_family_that_is_not_a_checkout_is_left_alone(self):
+        root = make_root()
+        code, report = run_main(root, FakeRun(root))
+        self.assertEqual(code, 0)
+        self.assertEqual(report["fetch_recurse"], "not a checkout")
+
+    def test_a_config_write_that_fails_is_reported_with_gits_error(self):
+        root = make_root()
+        family = self._git_integrations(root)
+        # Another git holding the config lock: git config exits non-zero.
+        (family / ".git" / "config.lock").write_text("")
+        err = io.StringIO()
+        with redirect_stderr(err):
+            code, report = run_main(root, FakeRun(root))
+        self.assertEqual(code, 0)
+        self.assertTrue(report["fetch_recurse"].startswith("failed: "))
+        self.assertIn("lock", report["fetch_recurse"])
+        self.assertIn("fetch.recurseSubmodules", report["warnings"][0])
+        self.assertIn("warning: adhintegrations' fetch.recurseSubmodules", err.getvalue())
+        self.assertIsNone(self._fetch_setting(family))
 
     def test_correct_symlink_is_accepted(self):
         root = make_root()
