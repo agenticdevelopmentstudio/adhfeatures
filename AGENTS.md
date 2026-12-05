@@ -65,7 +65,9 @@ and `DerivedData/` are in `.gitignore`. The web output is rebuilt from the
 package sources by `pnpm build`.
 
 `family_web.py` writes only ignored `node_modules/` and `dist/` inside the
-submodules, plus one symlink at `external/adhintegrations/external/adhsdk`.
+submodules, one symlink at `external/adhintegrations/external/adhsdk`, and
+`fetch.recurseSubmodules = false` in adhintegrations' local git config (undo:
+`git -C external/adhintegrations config --unset fetch.recurseSubmodules`).
 `ignore = dirty` on `external/adhintegrations` keeps that symlink out of this
 repo's status.
 

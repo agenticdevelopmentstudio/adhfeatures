@@ -37,9 +37,14 @@ at `external/adhsdk`. `family_web.py` then installs and builds adhsdk's
 `@adh-sdk/*` web packages and adhintegrations' `hub-api` and `pane` (their
 `dist/` is what the feature packages' `link:` devDependencies resolve to), and
 checks the single copy by realpath. It writes only the git-ignored
-`node_modules/` and `dist/` inside the submodules, plus that one symlink; its
-stdout is one JSON object (`"ok"`, `"single_copy"`, the steps) and it exits 2
-when a submodule is missing or the nested path is a real checkout. Re-run it
+`node_modules/` and `dist/` inside the submodules, that one symlink, and
+`fetch.recurseSubmodules = false` in adhintegrations' local git config (so a
+plain `git fetch` there does not fail on the symlink; undo it with
+`git -C external/adhintegrations config --unset fetch.recurseSubmodules`, and the
+script puts back what it replaced when it finds a real checkout at the nested
+path again). Its stdout is one JSON object (`"ok"`, `"single_copy"`,
+`"fetch_recurse"`, the steps) and it exits 2 when a submodule is missing or the
+nested path is a real checkout. Re-run it
 after either submodule pointer moves. Scripts are Python, never shell. Recipes,
 `.cookr.json` and `cookbook/index.json` change only through the `cookr` CLI.
 
