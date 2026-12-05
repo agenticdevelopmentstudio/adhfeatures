@@ -151,6 +151,32 @@ class LinkNestedTest(unittest.TestCase):
         self.assertEqual(family_web.link_nested(root), "created")
         self.assertEqual(os.readlink(root / family_web.NESTED), "../../adhsdk")
 
+    def _git_integrations(self, root):
+        family = root / "external/adhintegrations"
+        subprocess.run(["git", "init", "-q", str(family)], check=True)
+        return family
+
+    def _fetch_setting(self, family):
+        r = subprocess.run(["git", "-C", str(family), "config", "--local", "--get",
+                            "fetch.recurseSubmodules"], capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 else None
+
+    def test_link_sets_fetch_not_to_recurse_into_the_link(self):
+        root = make_root()
+        family = self._git_integrations(root)
+        self.assertIsNone(self._fetch_setting(family))
+        self.assertEqual(family_web.link_nested(root), "created")
+        self.assertEqual(self._fetch_setting(family), "false")
+
+    def test_existing_link_also_gets_the_fetch_setting(self):
+        root = make_root()
+        family = self._git_integrations(root)
+        nested = root / family_web.NESTED
+        nested.rmdir()
+        nested.symlink_to("../../adhsdk")
+        self.assertEqual(family_web.link_nested(root), "existing")
+        self.assertEqual(self._fetch_setting(family), "false")
+
     def test_correct_symlink_is_accepted(self):
         root = make_root()
         nested = root / family_web.NESTED

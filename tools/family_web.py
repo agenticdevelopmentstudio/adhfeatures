@@ -15,7 +15,8 @@ adhsdk is on disk. It then runs:
 
 adhsdk builds first: the pane's declaration build reads adhsdk's dist/ types.
 The steps write only the submodules' git-ignored node_modules/ and dist/; the
-symlink is the one other write. The subprocesses' output goes to stderr so
+symlink is the one other write, plus `fetch.recurseSubmodules = false` in
+adhintegrations' local git config (see link_nested). The subprocesses' output goes to stderr so
 stdout stays one JSON object.
 
 Usage:
@@ -97,13 +98,36 @@ def commands(root: Path) -> list[tuple[list[str], Path]]:
     ]
 
 
+def stop_fetch_recursing(root: Path) -> None:
+    """Set `fetch.recurseSubmodules = false` in adhintegrations' local git config.
+
+    With NESTED a symlink, a plain `git fetch` inside adhintegrations recurses into
+    it and fails ("expected submodule path ... not to be a symbolic link"), which
+    makes `proj sub check merge --fetch` report `fetch_failed` and blocks the merge.
+    A per-submodule `fetchRecurseSubmodules=false` does not stop it; only the
+    repo-wide switch does. Local config only; a path that is not a git checkout is
+    left alone (git would otherwise write to whatever repo encloses it).
+    """
+    family = root / NESTED.parent.parent
+    if not (family / ".git").exists():
+        return
+    try:
+        subprocess.run(["git", "-C", str(family), "config", "fetch.recurseSubmodules",
+                        "false"], capture_output=True)
+    except OSError:
+        pass
+
+
 def link_nested(root: Path) -> str:
-    """Make NESTED a symlink to NESTED_TARGET. Returns "created" or "existing"."""
+    """Make NESTED a symlink to NESTED_TARGET. Returns "created" or "existing".
+
+    Either way adhintegrations is set not to recurse into it on fetch."""
     nested = root / NESTED
     refusal = ("%s holds a checkout: run git submodule deinit "
                "external/adhintegrations/external/adhsdk first" % nested)
     if nested.is_symlink():
         if os.readlink(nested) == NESTED_TARGET:
+            stop_fetch_recursing(root)
             return "existing"
         raise NestedCheckout("%s links to %s, not %s: remove it"
                              % (nested, os.readlink(nested), NESTED_TARGET))
@@ -114,6 +138,7 @@ def link_nested(root: Path) -> str:
     elif nested.exists():
         raise NestedCheckout(refusal)
     nested.symlink_to(NESTED_TARGET)
+    stop_fetch_recursing(root)
     return "created"
 
 
