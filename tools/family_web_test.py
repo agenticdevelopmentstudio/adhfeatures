@@ -211,6 +211,54 @@ class LinkNestedTest(unittest.TestCase):
         self.assertIn("warning: adhintegrations' fetch.recurseSubmodules", err.getvalue())
         self.assertIsNone(self._fetch_setting(family))
 
+    def _config(self, family, key):
+        r = subprocess.run(["git", "-C", str(family), "config", "--local", "--get", key],
+                           capture_output=True, text=True)
+        return r.stdout.strip() if r.returncode == 0 else None
+
+    def _checkout_returns(self, root):
+        nested = root / family_web.NESTED
+        nested.unlink()
+        nested.mkdir()
+        (nested / ".git").write_text("gitdir: ../../.git/modules/external/adhsdk\n")
+
+    def test_a_checkout_back_at_the_nested_path_unsets_the_switch_this_script_set(self):
+        root = make_root()
+        family = self._git_integrations(root)
+        run_main(root, FakeRun(root))
+        self.assertEqual(self._fetch_setting(family), "false")
+        self._checkout_returns(root)
+        code, report = run_main(root, FakeRun(root))
+        self.assertEqual(code, 2)
+        self.assertEqual(report["fetch_recurse"], "restored")
+        self.assertIn("put back", report["error"])
+        self.assertIsNone(self._fetch_setting(family))
+        self.assertIsNone(self._config(family, family_web.PREVIOUS_FETCH_RECURSE))
+
+    def test_the_value_the_switch_replaced_is_put_back(self):
+        root = make_root()
+        family = self._git_integrations(root)
+        subprocess.run(["git", "-C", str(family), "config", "fetch.recurseSubmodules",
+                        "on-demand"], check=True)
+        run_main(root, FakeRun(root))
+        self.assertEqual(self._fetch_setting(family), "false")
+        self._checkout_returns(root)
+        code, report = run_main(root, FakeRun(root))
+        self.assertEqual(report["fetch_recurse"], "restored")
+        self.assertEqual(self._fetch_setting(family), "on-demand")
+
+    def test_a_switch_this_script_did_not_set_is_left_alone(self):
+        root = make_root()
+        family = self._git_integrations(root)
+        subprocess.run(["git", "-C", str(family), "config", "fetch.recurseSubmodules",
+                        "false"], check=True)
+        run_main(root, FakeRun(root))
+        self._checkout_returns(root)
+        code, report = run_main(root, FakeRun(root))
+        self.assertEqual(code, 2)
+        self.assertNotIn("fetch_recurse", report)
+        self.assertEqual(self._fetch_setting(family), "false")
+
     def test_correct_symlink_is_accepted(self):
         root = make_root()
         nested = root / family_web.NESTED

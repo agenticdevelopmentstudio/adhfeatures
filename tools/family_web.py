@@ -17,8 +17,10 @@ adhsdk builds first: the pane's declaration build reads adhsdk's dist/ types.
 The steps write only the submodules' git-ignored node_modules/ and dist/; the
 symlink is the one other write, plus `fetch.recurseSubmodules = false` in
 adhintegrations' local git config (see stop_fetch_recursing). Undo that write with
-`git -C external/adhintegrations config --unset fetch.recurseSubmodules`. The
-subprocesses' output goes to stderr so stdout stays one JSON object.
+`git -C external/adhintegrations config --unset fetch.recurseSubmodules`; this script
+undoes it itself (restoring any value it replaced) when it finds a real checkout at
+the nested path again. The subprocesses' output goes to stderr so stdout stays one
+JSON object.
 
 Usage:
     python3 tools/family_web.py [--root PATH] [--version]
@@ -39,8 +41,9 @@ step succeeded and single_copy is true, else 1. A step that cannot start (pnpm
 not on PATH, a stderr with no file descriptor) is recorded with "exit": null
 and an "error", the report gains a top-level "error", and the exit is 1.
 Exit 2, with {"error": "..."}, when a submodule is not checked out, the
-nested path holds a checkout, the symlink cannot be made, or --version cannot
-read VERSION.
+nested path holds a checkout (when this script had set the fetch switch, it
+undoes it and the report gains "fetch_recurse": "restored" or "failed: ..."), the
+symlink cannot be made, or --version cannot read VERSION.
 """
 from __future__ import annotations
 
@@ -74,8 +77,11 @@ INTEGRATION_PACKAGES = ("@adh-integrations/hub-api", "@adh-integrations/pane")
 PANE_DATA = INTEGRATIONS_WEB / "packages/pane/node_modules/@adh-sdk/data"
 ADHSDK_DATA = ADHSDK_WEB / "packages/data"
 
-# adhintegrations' local git config switch that stops a fetch recursing into the link.
+# adhintegrations' local git config: the fetch switch, and where the value it replaced
+# is kept (UNSET when there was none) so a later run can put it back.
 FETCH_RECURSE = "fetch.recurseSubmodules"
+PREVIOUS_FETCH_RECURSE = "familyweb.previousFetchRecurseSubmodules"
+UNSET = "<unset>"
 
 
 class NestedCheckout(Exception):
@@ -123,6 +129,8 @@ def stop_fetch_recursing(root: Path) -> str:
     repo-wide switch does. Local config only; a path that is not a git checkout is
     left alone (git would otherwise write to whatever repo encloses it).
 
+    The value it replaces is kept under PREVIOUS_FETCH_RECURSE, so
+    `restore_fetch_recursing` can put it back once NESTED is a real checkout again.
     Returns "set", "unchanged" (already false), "not a checkout", or
     "failed: <why>", which `main` reports as a warning.
     """
@@ -134,11 +142,35 @@ def stop_fetch_recursing(root: Path) -> str:
         return "failed: git could not start"
     if current.returncode == 0 and current.stdout.strip() == "false":
         return "unchanged"
-    result = _git_config(family, FETCH_RECURSE, "false")
-    if result is None or result.returncode != 0:
-        why = result.stderr.strip() if result is not None else "git could not start"
-        return "failed: git config %s false: %s" % (FETCH_RECURSE, why)
+    previous = current.stdout.strip() if current.returncode == 0 else UNSET
+    for args in ((PREVIOUS_FETCH_RECURSE, previous), (FETCH_RECURSE, "false")):
+        result = _git_config(family, *args)
+        if result is None or result.returncode != 0:
+            why = result.stderr.strip() if result is not None else "git could not start"
+            return "failed: git config %s %s: %s" % (args[0], args[1], why)
     return "set"
+
+
+def restore_fetch_recursing(root: Path) -> str | None:
+    """Undo `stop_fetch_recursing` once NESTED is a real checkout again: put back the
+    `fetch.recurseSubmodules` value it replaced (or unset it). Only a value this
+    script set (PREVIOUS_FETCH_RECURSE present) is touched. Returns "restored",
+    "failed: <why>", or None when there was nothing to undo."""
+    family = root / NESTED.parent.parent
+    if not (family / ".git").exists():
+        return None
+    marker = _git_config(family, "--get", PREVIOUS_FETCH_RECURSE)
+    if marker is None or marker.returncode != 0:
+        return None
+    previous = marker.stdout.strip()
+    undo = ("--unset", FETCH_RECURSE) if previous == UNSET else (FETCH_RECURSE, previous)
+    for args in (undo, ("--unset", PREVIOUS_FETCH_RECURSE)):
+        result = _git_config(family, *args)
+        # `--unset` of a key that is already gone exits 5: nothing left to undo.
+        if result is None or result.returncode not in (0, 5):
+            why = result.stderr.strip() if result is not None else "git could not start"
+            return "failed: git config %s: %s" % (" ".join(args), why)
+    return "restored"
 
 
 def link_nested(root: Path) -> str:
@@ -212,7 +244,17 @@ def main(argv: list[str],
     try:
         symlink = link_nested(root)
     except NestedCheckout as exc:
-        print(json.dumps({"error": str(exc)}))
+        refused = {"error": str(exc)}
+        if (root / NESTED).is_dir() and not (root / NESTED).is_symlink():
+            # A real checkout is there again: the fetch switch this script set for the
+            # link would now stop adhintegrations fetching it.
+            restored = restore_fetch_recursing(root)
+            if restored:
+                refused["fetch_recurse"] = restored
+                refused["error"] += (
+                    "; adhintegrations' fetch.recurseSubmodules, set for the link, is %s"
+                    % ("put back" if restored == "restored" else "still false (%s)" % restored))
+        print(json.dumps(refused))
         return 2
     except OSError as exc:
         # rmdir or symlink_to failed (permissions, a racing writer): a refusal
