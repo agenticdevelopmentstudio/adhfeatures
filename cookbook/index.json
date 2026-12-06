@@ -40,9 +40,9 @@
       "implementations": [
         {
           "conformance": {
-            "hash": "sha256:f2524d91d3e7a027ee7e4dd698c4fbc511b73643c1b7799bc05a62ce177498d2",
+            "hash": "sha256:4794ec67c7890e1bea9a944a2128d7e9ddbeb90e506a3cddfbf16e6a992e8586",
             "state": "confirmed",
-            "version": "1.0.0"
+            "version": "2.0.0"
           },
           "location": "packages/web/packages/products/src/",
           "platform": "web"
