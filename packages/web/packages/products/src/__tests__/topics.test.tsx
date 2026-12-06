@@ -17,6 +17,7 @@ import {
   navigateSitesLeaf,
 } from "../ProductsFeature";
 import type { TopicLeaf } from "@adh-sdk/resource";
+import { labelFeatureRows } from "@adh-sdk/data/ecosystems";
 
 // Two invariants that hold the rail together and that nothing else can see: a topic renders a
 // BLANK cell when its icon is missing, and a BLANK PANE when no one claims it. Both are legal
@@ -44,6 +45,23 @@ describe("the product topic rail", () => {
       "sync",
       "billing",
     ]);
+  });
+
+  // The label above is only the fallback. The rail draws each row through @adh-sdk's
+  // labelFeatureRows, and the row that owns its feature key alone takes the backend catalog's label
+  // for it. `sync` is the only row on ["sync"], so what the user reads is whatever the catalog
+  // calls key `sync`: this pins that path, so a rail that still reads "Offline sync" is traced to
+  // the catalog rather than to this package.
+  it("draws the sync row with the catalog's label for key sync", () => {
+    const drawn = (label: string) =>
+      labelFeatureRows(PRODUCT_TOPICS, [{ key: "sync", label }], PRODUCT_TOPICS).find(
+        (t) => t.id === "sync",
+      )?.label;
+    expect(drawn("Sync")).toBe("Sync");
+    expect(drawn("Offline sync")).toBe("Offline sync");
+    expect(labelFeatureRows(PRODUCT_TOPICS, [], PRODUCT_TOPICS).find((t) => t.id === "sync")?.label).toBe(
+      "Sync",
+    );
   });
 
   it("keeps every dividerAfter, which is what groups the rail visually", () => {

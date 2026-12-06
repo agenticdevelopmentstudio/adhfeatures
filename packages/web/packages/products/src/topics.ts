@@ -110,6 +110,8 @@ export const PRODUCT_TOPICS = [
   { id: "server-bags", label: "Server bags", dividerAfter: false, features: ["server-bags"] },
   // Sync: which catalog tables this product's apps keep on the device. The hub names the topic
   // "Sync" everywhere it appears (admin workspaces phase 4, D11); the row was "Offline sync".
+  // This label is the fallback: the row owns key `sync` alone, so the rail draws the backend
+  // feature catalog's label for that key (@adh-sdk/data's labelFeatureRows) whenever it has one.
   { id: "sync", label: "Sync", dividerAfter: false, features: ["sync"] },
   { id: "billing", label: "Billing", dividerAfter: false, features: ["billing"] },
   // ── The rows that came DOWN from the hub's workspace rail (2026-08-24) ──────────────────────
