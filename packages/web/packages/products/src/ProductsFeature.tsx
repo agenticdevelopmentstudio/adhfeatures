@@ -284,7 +284,7 @@ export function productTopicPaneRenderer({
           />
         );
       case "sync":
-        // Offline sync: which catalog tables this product's apps keep on the device. Keyed on
+        // Sync: which catalog tables this product's apps keep on the device. Keyed on
         // the product so a selection never survives a switch to another one.
         return (
           <SyncTablesPane

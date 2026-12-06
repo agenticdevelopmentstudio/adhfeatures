@@ -12,7 +12,7 @@
 ### Rail data (./topics)
 
 - **topics-list**: `PRODUCT_TOPICS` MUST list thirty topics in this order by id: `notebook`, `docs`, `research`, `projects`, `narratives`, `teams`, `storage`, `integrations`, `messaging`, `applications`, `dashboards`, `invitations`, `roles`, `signup-list`, `sets`, `product-site`, `gaming`, `gamification`, `feature-flags`, `server-bags`, `sync`, `billing`, `communities`, `devices`, `domains`, `education`, `notifications`, `sites`, `stores`, `settings`.
-- **topics-labels**: The labels MUST be Notes, Documents, Research, Planning, Narratives, Teams, Storage, Integrations, Messaging, Applications, Dashboards, Users, Product roles, Sign-up list, Sets, Product site, Gaming, Gamification, Feature flags, Server bags, Offline sync, Billing, Communities, Devices, Domains, Education, Notifications, Sites, Stores and Settings, in the order of `topics-list`.
+- **topics-labels**: The labels MUST be Notes, Documents, Research, Planning, Narratives, Teams, Storage, Integrations, Messaging, Applications, Dashboards, Users, Product roles, Sign-up list, Sets, Product site, Gaming, Gamification, Feature flags, Server bags, Sync, Billing, Communities, Devices, Domains, Education, Notifications, Sites, Stores and Settings, in the order of `topics-list`.
 - **topics-dividers**: `dividerAfter` MUST be true for `dashboards` and `stores` and false for every other topic.
 - **topics-last-settings**: The last topic MUST be `settings`, which names no feature.
 - **topics-features-one**: Every topic except `product-site` and `settings` MUST name exactly one catalog feature in `features`.

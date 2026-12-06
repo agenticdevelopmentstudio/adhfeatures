@@ -33,6 +33,19 @@ describe("the product topic rail", () => {
     expect(PRODUCT_TOPIC_CONFIGS.map((t) => t.label)).toEqual(PRODUCT_TOPICS.map((t) => t.label));
   });
 
+  // D11 (admin workspaces phase 4): the hub names the topic "Sync" everywhere, so the rail does
+  // too. It was "Offline sync"; the row keeps its place between Server bags and Billing.
+  it("the sync row reads Sync", () => {
+    expect(PRODUCT_TOPICS.find((t) => t.id === "sync")?.label).toBe("Sync");
+    expect(PRODUCT_TOPIC_CONFIGS.find((t) => t.id === "sync")?.label).toBe("Sync");
+    const ids = PRODUCT_TOPICS.map((t) => t.id);
+    expect(ids.slice(ids.indexOf("server-bags"), ids.indexOf("server-bags") + 3)).toEqual([
+      "server-bags",
+      "sync",
+      "billing",
+    ]);
+  });
+
   it("keeps every dividerAfter, which is what groups the rail visually", () => {
     expect(PRODUCT_TOPIC_CONFIGS.map((t) => t.dividerAfter)).toEqual(
       PRODUCT_TOPICS.map((t) => t.dividerAfter),
