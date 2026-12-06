@@ -1,0 +1,71 @@
+{
+  "format": 2,
+  "meta": {
+    "title": "Products",
+    "type": "ingredient",
+    "version": "1.0.2",
+    "status": "review",
+    "language": "en",
+    "created": "2026-12-03",
+    "modified": "2026-12-04",
+    "author": "mfullerton",
+    "copyright": "2026 mfullerton",
+    "license": "MIT",
+    "summary": "The Products feature: the ecosystems feature presented as Products, with adh's topic rail as data, the pane each topic opens, the Applications and Gaming groups, the console-aware rail filter and the idle warmer.",
+    "platforms": [
+      "typescript",
+      "web"
+    ],
+    "tags": [
+      "products",
+      "ecosystems",
+      "topics",
+      "rail",
+      "web"
+    ],
+    "depends-on": [],
+    "related": [
+      "e5c0d856-2aa0-45f3-b171-c548098fbdfb/fe75c37d-af15-4409-8a51-fb9a8d87d88d",
+      "eb43aec5-c57d-48c2-acc5-f3ebae99aec1/2cb51edd-84c5-448a-a5dc-134d3f8b6c1c"
+    ],
+    "references": [
+      "packages/web/packages/products/package.json",
+      "packages/web/packages/products/sources.css",
+      "packages/web/packages/products/tsup.config.ts",
+      "packages/web/packages/products/vitest.config.ts",
+      "packages/web/packages/products/src/index.ts",
+      "packages/web/packages/products/src/ProductsFeature.tsx",
+      "packages/web/packages/products/src/topics.ts",
+      "packages/web/packages/products/src/warm.ts",
+      "packages/web/packages/products/src/ApplicationsGroup.tsx",
+      "packages/web/packages/products/src/GamingGroup.tsx",
+      "packages/web/packages/products/src/GamingSettingsPane.tsx"
+    ],
+    "approved-by": "",
+    "approved-date": "",
+    "id": "7662b73b-7d6e-4ba3-867d-bf3c168828cd"
+  },
+  "synced": "7327683379336fe1",
+  "parts": [
+    {"part": "intro"},
+    {"part": "overview", "heading": "Overview"},
+    {"part": "behavioral-requirements", "heading": "Behavioral Requirements"},
+    {"part": "appearance", "heading": "Appearance"},
+    {"part": "states", "heading": "States"},
+    {"part": "accessibility", "heading": "Accessibility"},
+    {"part": "conformance-test-vectors", "heading": "Conformance Test Vectors"},
+    {"part": "edge-cases", "heading": "Edge Cases"},
+    {"part": "configuration", "heading": "Configuration"},
+    {"part": "deep-linking", "heading": "Deep Linking"},
+    {"part": "localization", "heading": "Localization"},
+    {"part": "accessibility-options", "heading": "Accessibility Options"},
+    {"part": "feature-flags", "heading": "Feature Flags"},
+    {"part": "analytics", "heading": "Analytics"},
+    {"part": "privacy", "heading": "Privacy"},
+    {"part": "logging", "heading": "Logging"},
+    {"part": "platform-notes", "heading": "Platform Notes"},
+    {"part": "design-decisions", "heading": "Design Decisions"},
+    {"part": "compliance", "heading": "Compliance"},
+    {"part": "history", "heading": "Change History"}
+  ]
+}
