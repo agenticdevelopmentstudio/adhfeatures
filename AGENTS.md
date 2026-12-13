@@ -33,7 +33,7 @@ its conventional manifest file lives there.
 | `packages/web/packages/{billing,products,site-homes,shipr}/` | the web feature packages; they peer on `@adh-sdk/*` and `@adh-integrations/pane`, `link:`ed from the submodules |
 | `packages/web/packages/{tsup,vitest}.preset.ts` | `featureTsup`, `featureVitest` and `assertFeaturePackageDir`, shared by every package config |
 | `tools/` | `family_web.py`, with its `*_test.py` beside it |
-| `cookbook/` | the cookr format-2 cookbook (`rdid: adhfeatures`); depends on adhsdk's and adhintegrations' cookbooks |
+| `cookbook/` | the format 3 cookbook project (`rdid: adhfeatures`); depends on adhsdk's and adhintegrations' cookbooks |
 | `external/adhsdk` | adhsdk submodule (read-only here) |
 | `external/adhintegrations` | adhintegrations submodule (read-only here); its nested `external/adhsdk` stays uninitialized |
 
@@ -43,7 +43,7 @@ its conventional manifest file lives there.
 - Implementation plans: adhintegrations' [`docs/superpowers/plans/`](https://github.com/agenticdevelopmentstudio/adhintegrations/tree/main/docs/superpowers/plans/)
 - Repo conventions, build commands, ground rules →
   [`.claude/CLAUDE.md`](.claude/CLAUDE.md)
-- The cookbook spec corpus (cookr format 2) → [`cookbook/`](cookbook/), indexed
+- The cookbook spec corpus (a format 3 cookbook project) → [`cookbook/`](cookbook/), indexed
   by [`cookbook/index.json`](cookbook/index.json)
 - The tier map → [`.abstractr.json`](.abstractr.json) (`abstractr map`)
 
@@ -79,5 +79,5 @@ repo's status.
   `tools/<name>_test.py` beside it.
 - `external/adhsdk` and `external/adhintegrations` are read-only. Change them in
   their own repos, then bump the submodule pin.
-- Recipes, `.cookr.json` and `cookbook/index.json` change only through the
-  `cookr` CLI.
+- Recipes, `cookbook/cookbook.json` and `cookbook/index.json` change only
+  through the `cookbook-project` CLI.

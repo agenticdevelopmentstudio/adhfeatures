@@ -1,5 +1,47 @@
 {
-  "format": 2,
+  "dependencies": [
+    {
+      "id": "e5c0d856-2aa0-45f3-b171-c548098fbdfb",
+      "name": "adhintegrations",
+      "range": "1.*",
+      "source": "https://github.com/agenticdevelopmentstudio/adhintegrations.git"
+    },
+    {
+      "id": "eb43aec5-c57d-48c2-acc5-f3ebae99aec1",
+      "name": "adhsdk",
+      "range": "1.*",
+      "source": "git@github.com:agenticdevelopmentstudio/adhsdk.git"
+    }
+  ],
+  "dirs": [
+    {
+      "group": "features/shipr",
+      "kind": "ui",
+      "path": "packages/web/packages/shipr/src",
+      "platform": "web"
+    },
+    {
+      "group": "features/billing",
+      "kind": "ui",
+      "path": "packages/web/packages/billing/src",
+      "platform": "web"
+    },
+    {
+      "group": "features/products",
+      "kind": "ui",
+      "path": "packages/web/packages/products/src",
+      "platform": "web"
+    },
+    {
+      "group": "features/site-homes",
+      "kind": "ui",
+      "path": "packages/web/packages/site-homes/src",
+      "platform": "web"
+    }
+  ],
+  "format": 3,
   "id": "d7562605-470c-4d4a-8a33-c082bf44ede3",
-  "rdid": "adhfeatures"
+  "rdid": "adhfeatures",
+  "skip": [],
+  "version": "0.1.0"
 }
