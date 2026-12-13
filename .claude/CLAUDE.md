@@ -15,7 +15,7 @@ See [AGENTS.md](../AGENTS.md) for the full orientation.
 |---|---|
 | `packages/web/` | pnpm workspace: `packages/web/packages/` holds `billing` (`@adh-features/billing`), `products`, `site-homes` and `shipr`; each peers on `@adh-sdk/*` and `@adh-integrations/pane`, which the workspace `link:`s from the two submodules |
 | `tools/` | `family_web.py`, with its `*_test.py` beside it |
-| `cookbook/` | cookr format-2 cookbook, `rdid: adhfeatures`; depends on adhsdk's and adhintegrations' cookbooks |
+| `cookbook/` | format-3 cookbook project (`cookbook/cookbook.json`), `rdid: adhfeatures`; depends on adhsdk's and adhintegrations' cookbooks |
 | `external/adhsdk`, `external/adhintegrations` | submodules, read-only here |
 | `android/`, `windows/` | platform slots, no code yet |
 
@@ -46,7 +46,8 @@ path again). Its stdout is one JSON object (`"ok"`, `"single_copy"`,
 `"fetch_recurse"`, the steps) and it exits 2 when a submodule is missing or the
 nested path is a real checkout. Re-run it
 after either submodule pointer moves. Scripts are Python, never shell. Recipes,
-`.cookr.json` and `cookbook/index.json` change only through the `cookr` CLI.
+`cookbook/cookbook.json` and `cookbook/index.json` change only through the
+`cookbook-project` CLI.
 
 <!-- versionr:begin -->
 ## Versioning (versionr) — MANDATORY
