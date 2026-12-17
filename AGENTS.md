@@ -30,9 +30,10 @@ its conventional manifest file lives there.
 
 | Path | Holds |
 |---|---|
-| `packages/web/packages/{billing,products,site-homes,shipr}/` | the web feature packages; they peer on `@adh-sdk/*` and `@adh-integrations/pane`, `link:`ed from the submodules |
+| `packages/web/packages/{billing,products,site-homes,shipr}/` | the web feature packages; they peer on `@adh-sdk/*`, `@adh-integrations/hub-api` and `@adh-integrations/pane`, `link:`ed from the submodules (`site-homes` also peers on the other three features) |
 | `packages/web/packages/{tsup,vitest}.preset.ts` | `featureTsup`, `featureVitest` and `assertFeaturePackageDir`, shared by every package config |
-| `tools/` | `family_web.py`, with its `*_test.py` beside it |
+| `tools/` | `family_web.py` and its `family_web_test.py`; `cookbook_project_test.py` and `sharedbuilds_declaration_test.py`, which check `cookbook/cookbook.json` and `.sharedbuilds.json` |
+| `.sharedbuilds.json` | tells `sharedbuilds` how to build the web workspace (`packages/web`) and which family repos it nests |
 | `cookbook/` | the format 3 cookbook project (`rdid: adhfeatures`); depends on adhsdk's and adhintegrations' cookbooks |
 | `external/adhsdk` | adhsdk submodule (read-only here) |
 | `external/adhintegrations` | adhintegrations submodule (read-only here); its nested `external/adhsdk` stays uninitialized |
@@ -41,7 +42,7 @@ its conventional manifest file lives there.
 
 - Design: adhintegrations' [`docs/superpowers/specs/`](https://github.com/agenticdevelopmentstudio/adhintegrations/tree/main/docs/superpowers/specs/)
 - Implementation plans: adhintegrations' [`docs/superpowers/plans/`](https://github.com/agenticdevelopmentstudio/adhintegrations/tree/main/docs/superpowers/plans/)
-- Repo conventions, build commands, ground rules →
+- Versioning rules (versionr) →
   [`.claude/CLAUDE.md`](.claude/CLAUDE.md)
 - The cookbook spec corpus (a format 3 cookbook project) → [`cookbook/`](cookbook/), indexed
   by [`cookbook/index.json`](cookbook/index.json)
@@ -54,8 +55,11 @@ its conventional manifest file lives there.
 - Web: first `python3 tools/family_web.py`, which links adhintegrations' nested
   `external/adhsdk` to `../../adhsdk` (one copy of adhsdk), then installs and
   builds adhsdk's `@adh-sdk/*` packages and adhintegrations' `hub-api` and `pane`
-  in place; then `cd packages/web && pnpm install && pnpm build`. Re-run
-  `family_web.py` after a submodule pointer moves.
+  in place, and checks by realpath that the family builds against one adhsdk;
+  then `cd packages/web && pnpm install && pnpm build`. Re-run
+  `family_web.py` after a submodule pointer moves. Its stdout is one JSON object
+  (`"ok"`, `"single_copy"`, `"fetch_recurse"`, the steps); it exits 2 when a
+  submodule is missing or the nested path is a real checkout.
 - Apple: none yet.
 
 ## Generated files
@@ -67,7 +71,8 @@ package sources by `pnpm build`.
 `family_web.py` writes only ignored `node_modules/` and `dist/` inside the
 submodules, one symlink at `external/adhintegrations/external/adhsdk`, and
 `fetch.recurseSubmodules = false` in adhintegrations' local git config (undo:
-`git -C external/adhintegrations config --unset fetch.recurseSubmodules`).
+`git -C external/adhintegrations config --unset fetch.recurseSubmodules`; the
+script undoes it itself when it finds a real checkout at the nested path again).
 `ignore = dirty` on `external/adhintegrations` keeps that symlink out of this
 repo's status.
 
