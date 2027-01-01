@@ -3,11 +3,11 @@
   "meta": {
     "title": "shipr Console",
     "type": "ingredient",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "status": "review",
     "language": "en",
     "created": "2026-12-03",
-    "modified": "2026-12-03",
+    "modified": "2027-01-01",
     "author": "mfullerton",
     "copyright": "2026 mfullerton",
     "license": "MIT",
@@ -76,7 +76,7 @@
     "approved-date": "",
     "id": "7336bd7d-4c87-4fbb-aef1-abdb95eb0607"
   },
-  "synced": "3f716a202b06ee87",
+  "synced": "eb31c98db64132e0",
   "parts": [
     {"part": "intro"},
     {"part": "overview", "heading": "Overview"},

@@ -3,11 +3,11 @@
   "meta": {
     "title": "Billing",
     "type": "ingredient",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "status": "review",
     "language": "en",
     "created": "2026-12-03",
-    "modified": "2026-12-03",
+    "modified": "2027-01-01",
     "author": "mfullerton",
     "copyright": "2026 mfullerton",
     "license": "MIT",
@@ -52,7 +52,7 @@
     "approved-date": "",
     "id": "5b817ab4-0e67-40fa-a081-4c5d9dab6e62"
   },
-  "synced": "c728ae8e765107b3",
+  "synced": "c748412bfd90d2da",
   "parts": [
     {"part": "intro"},
     {"part": "overview", "heading": "Overview"},

@@ -3,11 +3,11 @@
   "meta": {
     "title": "Site Homes",
     "type": "ingredient",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "status": "review",
     "language": "en",
     "created": "2026-12-03",
-    "modified": "2026-12-03",
+    "modified": "2027-01-01",
     "author": "mfullerton",
     "copyright": "2026 mfullerton",
     "license": "MIT",
@@ -92,7 +92,7 @@
     "approved-date": "",
     "id": "a7305edb-da84-4c28-8ef7-2cdf98baea89"
   },
-  "synced": "b6ae5971ea7e044e",
+  "synced": "f47634a0ef13a892",
   "parts": [
     {"part": "intro"},
     {"part": "overview", "heading": "Overview"},
